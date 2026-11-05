@@ -1,0 +1,102 @@
+[
+  [
+    "page /",
+    true
+  ],
+  [
+    "page /explore",
+    true
+  ],
+  [
+    "page /compare",
+    true
+  ],
+  [
+    "page /guide",
+    true
+  ],
+  [
+    "page /privacy",
+    true
+  ],
+  [
+    "page /saved",
+    true
+  ],
+  [
+    "page /profile",
+    true
+  ],
+  [
+    "page /admin",
+    true
+  ],
+  [
+    "14 seeded records",
+    true
+  ],
+  [
+    "missing detail 404",
+    true
+  ],
+  [
+    "anonymous denied",
+    true
+  ],
+  [
+    "local sign-in",
+    true
+  ],
+  [
+    "profile update",
+    true
+  ],
+  [
+    "profile persists",
+    true
+  ],
+  [
+    "save",
+    true
+  ],
+  [
+    "idempotent save",
+    true
+  ],
+  [
+    "reminder",
+    true
+  ],
+  [
+    "reminder persists",
+    true
+  ],
+  [
+    "invalid date rejected",
+    true
+  ],
+  [
+    "cross-origin rejected",
+    true
+  ],
+  [
+    "editor denied",
+    true
+  ],
+  [
+    "remove save",
+    true
+  ],
+  [
+    "export data empty shortlist",
+    true
+  ],
+  [
+    "erase data",
+    true
+  ],
+  [
+    "erasure persists",
+    true
+  ]
+]
