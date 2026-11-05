@@ -1,0 +1,1 @@
+export default function NotFound(){return <main className="wrap innerpage"><div className="kicker">BEYONDCAMPUS</div><h1>Listing unavailable</h1><p className="lead">This address may have changed or the opportunity may have been removed.</p><a className="blue" href="/explore">Back to opportunities</a></main>;}
