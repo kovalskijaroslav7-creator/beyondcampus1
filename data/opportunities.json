@@ -1,0 +1,581 @@
+[
+  {
+    "id": "susi-student-grant-2026",
+    "category": 1,
+    "title": "SUSI Student Grant",
+    "provider": "Student Universal Support Ireland",
+    "summary": "Get help with living costs or course fees while studying an approved course in Ireland in 2026/27.",
+    "country": "Ireland",
+    "region": "Europe",
+    "subject": "All subjects",
+    "levels": [
+      "Further education",
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "fundingType": "Part-funded",
+    "funding": [
+      "Maintenance payments help with living costs on eligible courses.",
+      "Fee support can cover eligible tuition, student contributions or essential field trips.",
+      "The award depends on course type, household income and residence. PLC students can qualify for maintenance. Specified part-time undergraduate courses qualify for fee support."
+    ],
+    "route": "Direct",
+    "routeNote": "Apply to SUSI yourself. Your course and institution must be approved.",
+    "eligibility": [
+      "Check nationality or qualifying immigration status with SUSI.",
+      "You normally need three years of residence in Ireland, the EU, EEA, Switzerland or UK within the previous five years. The place of residence affects the award.",
+      "Your household income must meet SUSI's threshold. Previous education, academic progression and course approval also affect eligibility."
+    ],
+    "minAge": null,
+    "maxAge": null,
+    "deadline": "2026-11-05",
+    "closesAt": "2026-11-06T00:00:00Z",
+    "deadlineNote": "The 2026/27 online application closes at midnight at the end of 5 November, Irish time.",
+    "status": "Open",
+    "steps": [
+      "Check the eligibility indicator for your course and household.",
+      "Register or sign in to the SUSI Student Portal. Choose a new or renewal application as appropriate.",
+      "Submit the form by the deadline and return any documents SUSI requests."
+    ],
+    "sourceUrl": "https://www.susi.ie/news/online-applications-close-thursday-5-november-2026/",
+    "applyUrl": "https://grantsonline.ie/auth/esr.elogin",
+    "evidenceUrls": [
+      "https://www.susi.ie/eligibility-criteria/",
+      "https://www.susi.ie/how-to-apply/what-grants-are-available/",
+      "https://www.susi.ie/how-to-apply/"
+    ],
+    "checked": "2026-11-05"
+  },
+  {
+    "id": "erasmus-study-exchange",
+    "category": 2,
+    "title": "Erasmus+ Study Exchange",
+    "provider": "European Commission",
+    "summary": "Study at a partner institution abroad and earn credits towards your degree.",
+    "country": "Multiple countries",
+    "region": "Europe and partners",
+    "subject": "All subjects",
+    "levels": [
+      "Short-cycle higher education",
+      "Undergraduate",
+      "Postgraduate",
+      "Doctoral"
+    ],
+    "fundingType": "Part-funded",
+    "funding": [
+      "A mobility grant may contribute towards travel and living costs. Ask your institution for the rate for your destination.",
+      "The host waives tuition, registration and examination fees. Small insurance or student union charges may apply.",
+      "Students with fewer opportunities may qualify for extra support."
+    ],
+    "route": "University",
+    "routeNote": "Your home institution selects participants and must have an agreement with the host. Start with its Erasmus+ or international office.",
+    "eligibility": [
+      "Study towards a recognised tertiary qualification at a participating institution.",
+      "Choose an exchange that forms part of your study programme and meets its learning requirements."
+    ],
+    "minAge": null,
+    "maxAge": null,
+    "deadline": null,
+    "deadlineNote": "Ask your home institution for its selection and nomination deadlines.",
+    "status": "Varies",
+    "steps": [
+      "Ask your international office which partners and places are available for your course.",
+      "Follow the home institution's selection process and confirm funding.",
+      "Agree on credits and sign a learning agreement with both institutions before departure."
+    ],
+    "sourceUrl": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/studying-abroad",
+    "applyUrl": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/studying-abroad",
+    "checked": "2026-11-05"
+  },
+  {
+    "id": "galway-irish-studies-summer-2027",
+    "category": 3,
+    "title": "Irish Studies Summer School",
+    "provider": "University of Galway",
+    "summary": "Explore Irish culture, politics or literature through two credit-bearing modules and field trips in Galway in summer 2027.",
+    "country": "Ireland",
+    "region": "Europe",
+    "subject": "Arts and humanities",
+    "levels": [
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "fundingType": "Self-funded",
+    "funding": [
+      "Tuition costs €2,565.",
+      "The university quotes €1,400 for 27 nights in a single ensuite room in a shared campus apartment.",
+      "Arrange your own health insurance and budget for travel and meals."
+    ],
+    "route": "Direct",
+    "routeNote": "Apply to Galway's summer school directly. Ask your home institution about credit transfer if you need credits for your degree.",
+    "eligibility": [
+      "International undergraduates should be registered at a college or university, with two years completed before admission and a GPA of at least 3.0/4.0 or equivalent.",
+      "Graduate students in the humanities or social sciences with an interest in Irish studies may also apply.",
+      "Check English language and any module-specific requirements."
+    ],
+    "minAge": null,
+    "maxAge": null,
+    "deadline": "2027-03-30",
+    "deadlineNote": "Applications run from 1 November 2026 through 30 March 2027. The university gives no closing time.",
+    "status": "Open",
+    "steps": [
+      "Choose two modules and check their prerequisites.",
+      "Create an account through the university's summer school application page and enter the module choices.",
+      "Upload a transcript, passport and ID photograph. Check that your application shows as complete."
+    ],
+    "sourceUrl": "https://www.universityofgalway.ie/international-summer-school/courses/irishstudies/",
+    "applyUrl": "https://www.universityofgalway.ie/international-summer-school/apply/index.html",
+    "checked": "2026-11-05"
+  },
+  {
+    "id": "bridgeusa-summer-work-travel",
+    "category": 4,
+    "title": "BridgeUSA Summer Work Travel",
+    "provider": "U.S. Department of State",
+    "summary": "Spend a summer break in the United States on a cultural exchange with temporary paid work for up to four months.",
+    "country": "United States",
+    "region": "North America",
+    "subject": "All subjects",
+    "levels": [
+      "Short-cycle higher education",
+      "Undergraduate",
+      "Postgraduate",
+      "Doctoral"
+    ],
+    "fundingType": "Paid",
+    "funding": [
+      "Wages and hours depend on the approved job.",
+      "Request an itemised quote for sponsor fees, insurance and visa or SEVIS charges. Budget separately for travel, accommodation and living costs."
+    ],
+    "route": "Sponsor",
+    "routeNote": "A designated U.S. sponsor screens you, approves the placement and issues the DS-2019 if accepted.",
+    "eligibility": [
+      "Be enrolled full time in classroom-based, accredited post-secondary education outside the US and have completed at least one semester.",
+      "Have sufficient English for the placement and return before studies resume.",
+      "Irish applicants must arrange approved seasonal employment before arrival. Confirm your country's rules with the sponsor."
+    ],
+    "minAge": null,
+    "maxAge": null,
+    "deadline": null,
+    "deadlineNote": "Recruitment dates and spaces depend on the sponsor and the country window. Confirm the season directly.",
+    "status": "Varies",
+    "steps": [
+      "Use the official sponsor directory and select Summer Work Travel.",
+      "Ask a sponsor about its dates, fees, eligible jobs and insurance. Complete its screening process.",
+      "After acceptance, use the sponsor's DS-2019 to complete the applicable J-1 visa process."
+    ],
+    "sourceUrl": "https://j1visa.state.gov/programs/summer-work-travel/",
+    "applyUrl": "https://j1visa.state.gov/participants/how-to-apply/sponsor-search/",
+    "evidenceUrls": [
+      "https://j1visa.state.gov/participants/how-to-apply/eligibility-and-fees/",
+      "https://www.ireland.ie/en/dfa/overseas-travel/know-before-you-go/travel-advice-for-irish-j1-students/"
+    ],
+    "checked": "2026-11-05"
+  },
+  {
+    "id": "eu-blue-book-graduates-oct-2027",
+    "category": 5,
+    "title": "Blue Book Graduate Traineeship",
+    "provider": "European Commission",
+    "summary": "Work on EU policy or public administration in the October 2027 graduate intake. Most placements are in Brussels or Luxembourg.",
+    "country": "Multiple countries",
+    "region": "European Union",
+    "subject": "Public policy",
+    "levels": [
+      "Graduate",
+      "Postgraduate",
+      "Doctoral"
+    ],
+    "fundingType": "Paid",
+    "funding": [
+      "A monthly living allowance varies with the location. The published March 2027 rates apply to that session only.",
+      "Travel, accommodation or local transport allowances may be available depending on placement and budget. Arrange your own housing."
+    ],
+    "route": "Direct",
+    "routeNote": "Apply to the Commission's administrative strand for university graduates (ADMIN UG).",
+    "eligibility": [
+      "Hold a completed degree equivalent to a three-year higher education cycle and be at least 18 when the traineeship starts.",
+      "EU nationals are eligible. Limited places are available to nationals of specified candidate countries.",
+      "Demonstrate C1 English, French or German (or mother tongue). EU nationals also need a second EU language at B2 or above.",
+      "Prior cumulative experience in the EU institutions and bodies covered by the rules must be 42 calendar days or less."
+    ],
+    "minAge": 18,
+    "maxAge": null,
+    "deadline": "2027-03-12",
+    "opensAt": "2027-02-15T09:00:00Z",
+    "closesAt": "2027-03-12T09:00:00Z",
+    "deadlineNote": "Registration opens 15 February and closes 12 March 2027, both at 10:00 Brussels time.",
+    "status": "Upcoming",
+    "steps": [
+      "Read the graduate administrative strand requirements and prepare your evidence.",
+      "Open the Commission's application page during the registration window and submit the form with supporting documents.",
+      "If preselected, follow the instructions to apply for specific positions."
+    ],
+    "sourceUrl": "https://traineeships.ec.europa.eu/administrative-traineeship-university-graduates_en",
+    "applyUrl": "https://traineeships.ec.europa.eu/available-traineeship-strands_en",
+    "evidenceUrls": [
+      "https://traineeships.ec.europa.eu/administrative-traineeship-university-graduates/eligibility-criteria-administrative-traineeship-university-graduates_en",
+      "https://traineeships.ec.europa.eu/frequently-asked-questions/how-much-will-my-living-allowance-be_en",
+      "https://traineeships.ec.europa.eu/about/process-overview/if-selected_en"
+    ],
+    "checked": "2026-11-05"
+  },
+  {
+    "id": "esc-arts-volunteering-krosno",
+    "category": 6,
+    "title": "Arts volunteering in Krosno",
+    "provider": "INPRO & BWA Krosno",
+    "summary": "Join an international team at an arts centre in Poland. Help organise local events and promote cultural activities from 27 January to 24 March 2027.",
+    "country": "Poland",
+    "region": "Europe",
+    "subject": "Arts & Culture",
+    "levels": [
+      "Any level"
+    ],
+    "fundingType": "Funded",
+    "funding": [
+      "The host provides shared accommodation and a kitchen.",
+      "Food and pocket money together come to €12 per day.",
+      "Return travel is reimbursed within the programme limit for distance and transport. Extra days are at your expense."
+    ],
+    "route": "Organisation",
+    "routeNote": "Apply personally on the European Youth Portal. INPRO selects volunteers and BWA Krosno hosts the team.",
+    "eligibility": [
+      "European Solidarity Corps volunteering is for ages 18–30.",
+      "Check the host’s country list. Ireland is included. INPRO describes this call as EU-only.",
+      "Arrive on 26 January and leave on 25 March 2027. Availability for the full project is required.",
+      "First-time volunteers and people with fewer opportunities are encouraged to apply."
+    ],
+    "minAge": 18,
+    "maxAge": 30,
+    "deadline": "2026-11-30",
+    "deadlineNote": "The portal lists 00:00 on 30 November. Apply by 29 November to avoid missing midnight. INPRO may fill places earlier.",
+    "status": "Open",
+    "steps": [
+      "Read the host’s information pack on the listing and check the dates.",
+      "Create or sign into your European Solidarity Corps profile.",
+      "Use Apply on the listing to submit your CV and motivation statement. INPRO accepts portal applications only."
+    ],
+    "sourceUrl": "https://youth.europa.eu/solidarity/opportunity/54960_en",
+    "applyUrl": "https://youth.europa.eu/solidarity/opportunity/54960_en",
+    "checked": "2026-11-05"
+  },
+  {
+    "id": "erasmus-young-entrepreneurs",
+    "category": 7,
+    "title": "Erasmus for Young Entrepreneurs",
+    "provider": "European Commission",
+    "summary": "Develop a business idea alongside an experienced entrepreneur in another participating country. Exchanges last one to six months.",
+    "country": "Multiple countries",
+    "region": "International",
+    "subject": "Business",
+    "levels": [
+      "Any level"
+    ],
+    "fundingType": "Part-funded",
+    "funding": [
+      "Financial support contributes to travel and living costs. The amount depends on the destination.",
+      "Applicants must be able to cover expenses above the contribution. Registration and participation are free."
+    ],
+    "route": "Organisation",
+    "routeNote": "Register yourself and choose an intermediary organisation. It assesses your plan, helps match you with a host and agrees funding.",
+    "eligibility": [
+      "Be at least 18 and permanently resident in a participating country.",
+      "Have a viable plan for a new business or fewer than three years of experience running a business.",
+      "Be ready to contribute to the host business and cover any shortfall in living costs."
+    ],
+    "minAge": 18,
+    "maxAge": null,
+    "deadline": null,
+    "deadlineNote": "The registration guide gives no single closing date. Confirm availability with your chosen contact point.",
+    "status": "Varies",
+    "steps": [
+      "Prepare a business plan, CV and statement of motivation.",
+      "Register as a new entrepreneur and select a local contact point.",
+      "Once accepted, find a host, agree the work plan and sign the exchange and funding agreements."
+    ],
+    "sourceUrl": "https://single-market-economy.ec.europa.eu/smes/learn-and-plan-entrepreneurship/erasmus-young-entrepreneurs_en",
+    "applyUrl": "https://webgate.ec.europa.eu/erasmus-entrepreneurs/welcome",
+    "checked": "2026-11-05"
+  },
+  {
+    "id": "trinity-ideas-pharmaceutical-phd",
+    "category": 8,
+    "title": "PhD in pharmaceutical materials",
+    "provider": "Trinity College Dublin",
+    "summary": "Research how to formulate medicines that are difficult to dissolve. This three-year IDEAS doctoral position in Dublin includes research visits to Poland and Czechia.",
+    "country": "Ireland",
+    "region": "Europe",
+    "subject": "Science & Research",
+    "levels": [
+      "Graduate",
+      "Postgraduate"
+    ],
+    "fundingType": "Paid",
+    "funding": [
+      "The advertised gross annual living allowance is €51,868.11, plus €7,648.11 for mobility.",
+      "An additional annual family allowance of €7,109.52 applies where eligible.",
+      "These amounts may change. Taxes and social contributions reduce take-home pay."
+    ],
+    "route": "Direct",
+    "routeNote": "Apply directly to the IDEAS network for DC9. Trinity requires PhD admission. Your current university does not nominate you.",
+    "eligibility": [
+      "Hold a relevant science degree at Irish 2.1 honours level or equivalent, and meet Trinity’s PhD entry requirements. Evidence of English at IELTS 6.5 or equivalent is required.",
+      "You cannot already hold a doctorate or have a conflict of interest with the supervisors.",
+      "Generally, you must have spent at most 12 months living or carrying out your main activity in Ireland in the 36 months immediately before recruitment. See the vacancy for exceptions.",
+      "Be willing to travel for research visits, teach and take further training."
+    ],
+    "minAge": null,
+    "maxAge": null,
+    "deadline": "2026-11-30",
+    "deadlineNote": "30 November at 23:59 Paris time (22:59 in Ireland).",
+    "status": "Open",
+    "steps": [
+      "Open the network’s recruitment page, find DC9 in Dublin and download the application form.",
+      "Prepare the form, research summary (up to two pages), CV (up to four pages), transcript and supporting documents listed in the vacancy.",
+      "Follow the network’s email instructions and arrange for two referees to send their references and forms by the deadline."
+    ],
+    "sourceUrl": "https://euraxess.ec.europa.eu/jobs/476140",
+    "applyUrl": "https://ideas-msca.eu/open-positions/",
+    "checked": "2026-11-05",
+    "closesAt": "2026-11-30T22:59:00Z"
+  },
+  {
+    "id": "erasmus-youth-exchanges",
+    "category": 9,
+    "title": "Erasmus+ Youth Exchanges",
+    "provider": "Erasmus+ / Léargas",
+    "summary": "Meet young people from another country for five to 21 days of workshops and shared activities on a theme your groups choose.",
+    "country": "Multiple countries",
+    "region": "Europe",
+    "subject": "Youth & Community",
+    "levels": [
+      "Any level"
+    ],
+    "fundingType": "Part-funded",
+    "funding": [
+      "The grant supports the group’s travel, practical arrangements and project activities.",
+      "Ask your organiser about travel limits and personal costs before booking."
+    ],
+    "route": "Organisation",
+    "routeNote": "Youth organisations or eligible informal groups apply for project funding. Individuals join through a participating group.",
+    "eligibility": [
+      "Participants are aged 13–30. Group leaders must be at least 18.",
+      "The exchange involves groups from at least two countries. Check the sending group’s selection criteria and dates."
+    ],
+    "minAge": 13,
+    "maxAge": 30,
+    "deadline": null,
+    "deadlineNote": "Participant recruitment dates are set by the project group. The agency’s grant deadlines are for group organisers.",
+    "status": "Varies",
+    "steps": [
+      "Ask a local youth organisation about its funded exchanges, or form an eligible informal group with partners.",
+      "Ask the organiser about participant places, its selection process and what the grant covers.",
+      "Groups developing a project can use the Léargas application guidance for Ireland."
+    ],
+    "sourceUrl": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/youth-exchanges-and-activities",
+    "applyUrl": "https://www.leargas.ie/erasmus-plus/mobility-projects/youth/exchanges/",
+    "checked": "2026-11-05"
+  },
+  {
+    "id": "leargas-solidarity-online-course",
+    "category": 10,
+    "title": "European Solidarity Corps online course",
+    "provider": "Léargas & SALTO European Solidarity Corps",
+    "summary": "Explore how to volunteer abroad or start a local solidarity project through self-paced online lessons. Completers can earn digital badges and a Youthpass certificate.",
+    "country": "Online",
+    "region": "Europe",
+    "subject": "Youth & Community",
+    "levels": [
+      "Any level"
+    ],
+    "fundingType": "Funded",
+    "funding": [
+      "No course fee. All learning takes place online."
+    ],
+    "route": "Direct",
+    "routeNote": "Register individually through the training listing. You need a free HOP learning account.",
+    "eligibility": [
+      "For people interested in the European Solidarity Corps, including young people, mentors and youth workers.",
+      "Check the organiser’s participating-country list. It includes Ireland. The course runs in English, with other languages available for much of the material."
+    ],
+    "minAge": null,
+    "maxAge": null,
+    "deadline": "2026-11-11",
+    "deadlineNote": "The organiser’s application form lists 11 November. The course itself runs until 29 November 2026.",
+    "status": "Open",
+    "steps": [
+      "Open the SALTO application page and follow the organiser’s registration form.",
+      "Create a free HOP account and check enrolment instructions.",
+      "Complete the course by 29 November to earn the learning credentials."
+    ],
+    "sourceUrl": "https://www.salto-youth.net/tools/european-training-calendar/training/massive-open-online-course-on-european-solidarity-corps-2026.15509/",
+    "applyUrl": "https://www.salto-youth.net/tools/european-training-calendar/application-procedure/17024/",
+    "checked": "2026-11-05"
+  },
+  {
+    "id": "noha-humanitarian-action-2027",
+    "category": 1,
+    "title": "Humanitarian Action Scholarship",
+    "provider": "NOHA Network on Humanitarian Action",
+    "summary": "Study humanitarian relief across European universities on the 2027–29 Erasmus Mundus joint master's. University College Dublin is a partner.",
+    "country": "Multiple countries",
+    "region": "Europe",
+    "subject": "Humanitarian action",
+    "levels": [
+      "Graduate",
+      "Postgraduate"
+    ],
+    "fundingType": "Funded",
+    "funding": [
+      "Scholarship holders receive €1,400 per month for up to 24 months towards living, travel, visa and settling-in costs.",
+      "The consortium lists 16 scholarships across geographic allocations for this intake."
+    ],
+    "route": "Direct",
+    "routeNote": "Choose your university preferences in the joint NOHA application. Apply directly to the consortium.",
+    "eligibility": [
+      "Complete a relevant bachelor's degree equivalent to 180 ECTS by the scholarship deadline.",
+      "Meet the language and national admission requirements of your chosen universities. The course requires study in at least two countries other than your country of residence at enrolment.",
+      "Previous holders of an Erasmus Mundus master's scholarship are ineligible for another award."
+    ],
+    "minAge": null,
+    "maxAge": null,
+    "deadline": "2026-12-15",
+    "closesAt": "2026-12-15T23:59:00Z",
+    "deadlineNote": "The scholarship track closes at 23:59 GMT on 15 December 2026.",
+    "status": "Open",
+    "steps": [
+      "Check university language and mobility requirements.",
+      "Gather your academic records, CV, references, passport and residence evidence.",
+      "Choose the Erasmus Mundus grant option in the NOHA joint application and submit all attachments."
+    ],
+    "sourceUrl": "https://www.nohanet.org/masters",
+    "applyUrl": "https://apply.nohanet.org/",
+    "evidenceUrls": [
+      "https://www.nohanet.org/admission-requirements"
+    ],
+    "checked": "2026-11-05"
+  },
+  {
+    "id": "eca-ai-traineeship-april-2027",
+    "category": 5,
+    "title": "Artificial Intelligence Traineeship",
+    "provider": "European Court of Auditors",
+    "summary": "Spend six months in Luxembourg developing and testing AI tools for public audit, starting in April 2027.",
+    "country": "Luxembourg",
+    "region": "Europe",
+    "subject": "Computer science",
+    "levels": [
+      "Graduate",
+      "Postgraduate",
+      "Doctoral"
+    ],
+    "fundingType": "Paid",
+    "funding": [
+      "The monthly allowance is €2,500. If another organisation pays a traineeship allowance, the Court tops it up to €2,500."
+    ],
+    "route": "Direct",
+    "routeNote": "Send the application to the Court's AI traineeship email address. A recommendation letter is required.",
+    "eligibility": [
+      "Normally be an EU national with a relevant three-year university degree or current doctoral studies in AI, computing or a related field.",
+      "Have C1 English, know two official EU languages at the specified levels, and demonstrate a skill relevant to AI.",
+      "Check the exclusion rules for prior EU institutional work and traineeships and the recognition rules for your diploma."
+    ],
+    "minAge": null,
+    "maxAge": null,
+    "deadline": "2026-11-30",
+    "deadlineNote": "The Court gives 30 November 2026 at midnight, Luxembourg time. Submit ahead of the cutoff.",
+    "status": "Open",
+    "steps": [
+      "Read the April 2027 AI call and check the qualification rules.",
+      "Prepare a CV, cover letter and recommendation in English or French.",
+      "Send them to ECA-AI-traineeship@eca.europa.eu as instructed in the AI call."
+    ],
+    "sourceUrl": "https://eca.europa.eu/ContentPagesDocuments/Traineeships/Traineeship_in_AI_Call-OR.pdf",
+    "applyUrl": "https://eca.europa.eu/en/traineeships",
+    "checked": "2026-11-05"
+  },
+  {
+    "id": "cern-openlab-summer-2027",
+    "category": 8,
+    "title": "CERN openlab Summer Studentship",
+    "provider": "CERN",
+    "summary": "Join a computing research team in Geneva for a summer project, technical lectures and workshops.",
+    "country": "Switzerland",
+    "region": "Europe",
+    "subject": "Computer science",
+    "levels": [
+      "Undergraduate",
+      "Postgraduate"
+    ],
+    "fundingType": "Paid",
+    "funding": [
+      "A net subsistence allowance of CHF 94 per calendar day applies to CERN-funded students.",
+      "CERN health cover is included for CERN-funded students. Travel assistance depends on circumstances. Nationally funded students may need their own insurance."
+    ],
+    "route": "Direct",
+    "routeNote": "Apply to CERN online with an academic reference and proof of enrolment.",
+    "eligibility": [
+      "Be a full-time bachelor's or master's student in computing or a related field throughout the placement, with six semesters completed by summer.",
+      "Have good English. Previous CERN summer students and applicants with over three months of other CERN work are excluded."
+    ],
+    "minAge": null,
+    "maxAge": null,
+    "deadline": "2027-01-21",
+    "closesAt": "2027-01-21T22:59:00Z",
+    "deadlineNote": "Apply before 23:59 Geneva time on 21 January 2027.",
+    "status": "Open",
+    "steps": [
+      "Check the SUM-OPENLAB-2027 vacancy and enrolment rules.",
+      "Collect a CV, academic reference, enrolment certificate and transcripts in English or French.",
+      "Upload the documents using the official application linked by CERN."
+    ],
+    "sourceUrl": "https://careers.cern/jobs/cern-openlab-summer-student-programme-2026/",
+    "applyUrl": "https://jobs.smartrecruiters.com/oneclick-ui/company/CERN/publication/d0306d4e-d29b-43ef-944d-1572ea294ad3?dcr_ci=CERN",
+    "checked": "2026-11-05"
+  },
+  {
+    "id": "mundus-journalism-scholarship-2027",
+    "category": 1,
+    "title": "Mundus Journalism Scholarship",
+    "provider": "Mundus Journalism Consortium",
+    "summary": "Study media and globalisation at Aarhus and specialise at a second European university in this two-year master's.",
+    "country": "Denmark",
+    "region": "Europe",
+    "subject": "Journalism and media",
+    "levels": [
+      "Undergraduate",
+      "Graduate",
+      "Postgraduate"
+    ],
+    "fundingType": "Funded",
+    "funding": [
+      "Scholarship holders receive a tuition waiver and €1,400 per month for up to 24 months.",
+      "Health and liability insurance are included. The consortium expects 10–15 scholarships for the 2027–29 intake."
+    ],
+    "route": "Direct",
+    "routeNote": "The programme considers admission and scholarship funding in one application to the consortium.",
+    "eligibility": [
+      "Hold a relevant three-year bachelor's degree with above-average marks, or provide proof of completion by 1 August 2027.",
+      "Document at least three months of full-time journalism experience or its equivalent. Relevant internships or unpaid work can count.",
+      "Show C1 English or meet the exemption rules of the chosen second-year university. Applicants of all nationalities may apply."
+    ],
+    "minAge": null,
+    "maxAge": null,
+    "deadline": "2027-01-10",
+    "closesAt": "2027-01-10T12:00:00Z",
+    "deadlineNote": "Submit by 13:00 Central European Time on 10 January 2027.",
+    "status": "Open",
+    "steps": [
+      "Choose a second-year specialisation and check its English requirements.",
+      "Register for an Aarhus University account and allow 30 minutes for activation.",
+      "Complete the PDF application package and upload it with the requested evidence through the online registration form."
+    ],
+    "sourceUrl": "https://mundusjournalism.com/admissions",
+    "applyUrl": "https://mundusjournalism.com/admissions/application-process",
+    "evidenceUrls": [
+      "https://mundusjournalism.com/admissions/admission-requirements"
+    ],
+    "checked": "2026-11-05"
+  }
+]
