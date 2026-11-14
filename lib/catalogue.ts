@@ -71,6 +71,12 @@ export function matches(o:Opportunity,p:Profile){
   const reasons=[];
   if(p.interests.includes(o.category))reasons.push(shortNames[o.category-1]+" interest");
   if(p.level&&o.levels.includes(p.level))reasons.push(p.level+" level");
+  if(p.passport.fundingPreference!=="Any"&&o.fundingType===p.passport.fundingPreference)
+    reasons.push("Preferred funding: "+o.fundingType);
+  if(p.passport.preferredFormat!=="Any"&&o.format===p.passport.preferredFormat)
+    reasons.push("Preferred format: "+o.format);
+  if(p.passport.preferredDestinations.some(c=>c.toLowerCase().trim()===o.country.toLowerCase().trim()))
+    reasons.push("Preferred destination: "+o.country);
   return reasons;
 }
 export function displayDate(s:string|null){return s?new Intl.DateTimeFormat("en-IE",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(s+"T12:00:00Z")):"Dates vary";}
