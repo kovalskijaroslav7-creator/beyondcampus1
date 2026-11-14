@@ -8,6 +8,27 @@
       "when": 1793874179553,
       "tag": "0000_romantic_talisman",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1794700000000,
+      "tag": "0001_student_passports",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1794700500000,
+      "tag": "0002_discovery_and_applications",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1794704000000,
+      "tag": "0003_notification_preferences",
+      "breakpoints": true
     }
   ]
 }

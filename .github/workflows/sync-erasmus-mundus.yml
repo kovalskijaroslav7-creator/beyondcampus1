@@ -1,0 +1,39 @@
+name: Sync official Erasmus Mundus Masters
+on:
+  schedule:
+    - cron: '41 06 * * 6'
+  workflow_dispatch:
+  push:
+    branches: [feat/global-passport-eligibility-20261114]
+    paths:
+      - '.github/workflows/sync-erasmus-mundus.yml'
+permissions:
+  contents: write
+concurrency:
+  group: beyondcampus-mundus
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # Source pages may end earlier than the published pagination; require 150+ real programmes
+      - name: Read 12 official European Commission catalogue pages
+        run: node scripts/sync-erasmus-mundus.mjs
+      - name: Save actual verified programmes
+        run: |
+          if git diff --quiet -- data/erasmus-mundus-snapshot.json; then
+            echo "No changes in the official programme feed"
+            exit 0
+          fi
+          git config user.name 'beyondcampus-sync[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/erasmus-mundus-snapshot.json
+          git commit -m 'data: refresh official Erasmus Mundus Masters catalogue'
+          git fetch origin "${GITHUB_REF_NAME}"
+          git rebase "origin/${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

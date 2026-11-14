@@ -13,7 +13,9 @@
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate",
     "db:local": "node scripts/local-db.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "verify:snapshot": "node scripts/verify-snapshot.mjs",
+    "verify:mundus": "node scripts/verify-erasmus-mundus.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
