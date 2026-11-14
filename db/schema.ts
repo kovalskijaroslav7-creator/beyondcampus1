@@ -17,3 +17,8 @@ export const saved = sqliteTable("saved", {
   reminder: text("reminder"), created: text("created").notNull(),
 }, t => [primaryKey({columns:[t.userId,t.opportunityId]})]);
 export const editors = sqliteTable("editors", {userId: text("user_id").primaryKey()});
+
+export const studentPassports = sqliteTable("student_passports", {
+  userId: text("user_id").primaryKey().references(() => profiles.userId, {onDelete:"cascade"}),
+  details: text("details").notNull(),
+});
