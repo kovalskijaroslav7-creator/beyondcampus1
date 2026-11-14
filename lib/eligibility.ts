@@ -1,3 +1,4 @@
+import {countryCode} from "./countries";
 import {inAge,matchesLevel,statusOf,type Listing,type Profile} from "./catalogue";
 
 export type EligibilityVerdict = "Eligible" | "Not eligible" | "More information needed";
@@ -23,8 +24,7 @@ export function assessEligibility(o:Listing,p:Profile,now=new Date()):Eligibilit
    else push("Education",matchesLevel(o,p.level)?"yes":"no",`Listed levels: ${o.levels.join(", ")}; your level: ${p.level}.`);
  }else push("Education","unknown","Add an education level to compare with the provider requirements.");
  const rules=o.eligibilityRules;
- const countryCodes:Record<string,string>={ukraine:"UA",ireland:"IE",moldova:"MD",belarus:"BY",kazakhstan:"KZ",uzbekistan:"UZ",kyrgyzstan:"KG",tajikistan:"TJ",turkmenistan:"TM",armenia:"AM",azerbaijan:"AZ",georgia:"GE",russia:"RU",germany:"DE",france:"FR",spain:"ES",italy:"IT",portugal:"PT",poland:"PL",netherlands:"NL",belgium:"BE",sweden:"SE",finland:"FI",norway:"NO","united kingdom":"GB","united states":"US",canada:"CA",australia:"AU",austria:"AT",czechia:"CZ","czech republic":"CZ",romania:"RO"};
- const residenceCode=(value:string)=>countryCodes[value.toLowerCase().trim()]||(/^[a-z]{2}$/i.test(value.trim())?value.toUpperCase():null);
+ const residenceCode=countryCode;
 
  const match=(criterion:string,allowed:string[]|undefined,value:string)=>{
    if(!allowed?.length){push(criterion,"unknown","No verified structured rule is available. Read the official eligibility guidance.");return;}
