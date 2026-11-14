@@ -22,7 +22,7 @@ export function snapshotListings():Map<string,Listing>{
  const map=new Map<string,Listing>();
  const data=himalayasSnapshot as unknown as {fetchedAt:string|null;count:number;jobs:HimalayasJob[]};
  const date=data.fetchedAt&&Number.isFinite(Date.parse(data.fetchedAt))?data.fetchedAt.slice(0,10):null;
- if(date && data.count>=1000)for(const raw of data.jobs){
+ if(date && data.count>=1000 && Date.now()-Date.parse(data.fetchedAt!)<72*3600_000)for(const raw of data.jobs){
    const op=importHimalayasJob(raw,new Date());
    if(op)map.set(op.id,{...op,checked:date,version:1});
  }
@@ -31,6 +31,7 @@ export function snapshotListings():Map<string,Listing>{
 }
 export async function ensureStoredListing(id:string){
  await ensureCatalogue();
+ if(id.startsWith("himalayas-") && (himalayasSnapshot as {count:number}).count>=1000 && !snapshotListings().has(id))return false;
  if(await database().prepare("SELECT id FROM opportunities WHERE id=?").bind(id).first())return true;
  const op=snapshotListings().get(id);
  if(!op)return false;
@@ -44,7 +45,7 @@ export async function allListings():Promise<Listing[]>{
  const {results}=await database().prepare("SELECT details, version FROM opportunities ORDER BY category,id").all<{details:string,version:number}>();
  const catalogue=results.map(r=>({...JSON.parse(r.details),version:r.version}) as Listing);
  const snapshots=snapshotListings();
- if(!snapshots.size)return catalogue;
+ if(!snapshots.size)return (himalayasSnapshot as {count:number}).count>=1000?catalogue.filter(o=>!o.id.startsWith("himalayas-")):catalogue;
  const combined=new Map<string,Listing>(snapshots);
  for(const row of catalogue){
    if(row.id.startsWith("himalayas-")&&!snapshots.has(row.id))continue;
@@ -55,7 +56,7 @@ export async function allListings():Promise<Listing[]>{
 export async function oneListing(id:string):Promise<Listing|null>{
  await ensureCatalogue();const row=await database().prepare("SELECT details,version FROM opportunities WHERE id=?").bind(id).first<{details:string,version:number}>();
  const snapshots=snapshotListings();
- if(id.startsWith("himalayas-")&&snapshots.size&&!snapshots.has(id))return null;
+ if(id.startsWith("himalayas-")&&(himalayasSnapshot as {count:number}).count>=1000&&!snapshots.has(id))return null;
  return row?{...JSON.parse(row.details),version:row.version}:snapshots.get(id)||null;
 }
 export async function session():Promise<Session>{
