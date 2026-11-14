@@ -18,7 +18,8 @@ export function assessEligibility(o:Listing,p:Profile,now=new Date()):Eligibilit
    else push("Age",inAge(o,p.age)?"yes":"no",`Published age range: ${o.minAge??"no minimum"}–${o.maxAge??"no maximum"}; your age: ${p.age}.`);
  }else push("Age","unknown","No source-backed age rule is stored.");
  if(p.level){
-   if(o.levels.includes("Any level"))push("Education","yes","The source lists any education level.");
+   if(o.levels.includes("Not specified"))push("Education","unknown","The provider did not publish a confirmed education-level rule in this feed.");
+   else if(o.levels.includes("Any level"))push("Education","yes","The source lists any education level.");
    else push("Education",matchesLevel(o,p.level)?"yes":"no",`Listed levels: ${o.levels.join(", ")}; your level: ${p.level}.`);
  }else push("Education","unknown","Add an education level to compare with the provider requirements.");
  const rules=o.eligibilityRules;
