@@ -11,14 +11,15 @@ export async function PUT(request:Request,ctx:Context){
   const {id}=await ctx.params;
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))return error("Invalid opportunity ID.",400);
   const data=schema.parse(await body(request)),o=await oneListing(id);
-  if(!o)return error("This opportunity is unavailable.",404);
-  const db=database(),now=new Date().toISOString();
+  const db=database(),existing=await db.prepare("SELECT title,provider FROM applications WHERE user_id=? AND opportunity_id=?").bind(userId,id).first<{title:string;provider:string}>();
+  if(!o&&!existing)return error("This opportunity is unavailable and has not been tracked.",404);
+  const title=o?.title||existing!.title,provider=o?.provider||existing!.provider,now=new Date().toISOString();
   await db.batch([
     db.prepare("INSERT OR IGNORE INTO profiles(user_id,age,level,interests) VALUES(?,NULL,'','[]')").bind(userId),
     db.prepare("INSERT INTO applications(user_id,opportunity_id,status,notes,title,provider,updated_at) VALUES(?,?,?,?,?,?,?) ON CONFLICT(user_id,opportunity_id) DO UPDATE SET status=excluded.status,notes=excluded.notes,updated_at=excluded.updated_at")
-      .bind(userId,id,data.status,data.notes,o.title,o.provider,now),
+      .bind(userId,id,data.status,data.notes,title,provider,now),
   ]);
-  return json({id,...data,title:o.title,provider:o.provider,updatedAt:now});
+  return json({id,...data,title,provider,updatedAt:now});
  });
 }
 export async function DELETE(request:Request,ctx:Context){
