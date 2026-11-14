@@ -8,16 +8,19 @@ function decodeHtml(s){
   .replace(/&(amp|quot|apos|lt|gt|nbsp|#039);/gi,(_,n)=>({amp:"&",quot:'"',apos:"'",lt:"<",gt:">",nbsp:" ","#039":"'"}[n]||_))
   .replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
 }
-function parsePage(html){
- const cards=[...html.matchAll(/<article\s+class="ecl-card"[^>]*>([\s\S]*?)<\/article>/g)];
+function parsePage(raw){
+ // EACEA renders a multiline ECL component tree. Normalise whitespace in HTML
+ // tags before reading the source card, without changing text inside labels.
+ const html=raw.replace(/<[^>]*>/gs,tag=>tag.replace(/\s+/g," "));
+ const blocks=[...html.matchAll(/<div class="ecl-content-block__title">([\s\S]*?)<\/div>[\s\S]{0,1500}?<div class="ecl-content-block__description">([\s\S]*?)<\/div>/g)];
  const items=[];
- for(const [,markup] of cards){
-  const title=markup.match(/<div class="ecl-content-block__title">[\s\S]*?<a href="([^"]+)"[^>]*data-ecl-title-link[^>]*>[\s\S]*?<span class="ecl-link__label">([\s\S]*?)<\/span>/i);
-  const detail=markup.match(/href="(https:\/\/erasmus-plus\.ec\.europa\.eu\/projects\/search\/details\/(\d+))"/i);
+ for(const [,header,description] of blocks){
+  const title=header.match(/<a [^>]*href="([^"]+)"[^>]*>[\s\S]*?<span class="ecl-link__label">([\s\S]*?)<\/span>/i);
+  const detail=description.match(/href="(https:\/\/erasmus-plus\.ec\.europa\.eu\/projects\/search\/details\/(\d+))"/i);
   if(!title||!detail)continue;
   const name=decodeHtml(title[2]).slice(0,140),url=decodeHtml(title[1]);
   if(!name||!url.startsWith("http"))continue;
-  const programmeUrl=new URL(url);
+  let programmeUrl;try{programmeUrl=new URL(url);}catch{continue;}
   if(!["http:","https:"].includes(programmeUrl.protocol))continue;
   items.push({id:detail[2],title:name,programmeUrl:programmeUrl.toString(),projectUrl:detail[1]});
  }
@@ -43,7 +46,6 @@ const seen=new Map();
 for(let page=0;page<=maxPage;page++){
  const html=page?await download(page):first;
  const items=parsePage(html);
- if(page===0)console.log("EACEA HTML CARD DEBUG",JSON.stringify({length:html.length,cardIndicators:html.split("<article class=\"ecl-card\"").length-1,hasTitle:html.includes("ecl-content-block__title"),hasProject:html.includes("projects/search/details"),sample:html.slice(html.indexOf("ecl-content-block__title")-75,html.indexOf("ecl-content-block__title")+550)}));
  if(items.length<1)throw Error("Missing programme cards on source page "+page+"; preserving previous snapshot");
  for(const record of items)seen.set(record.id,record);
  console.log("EACEA page",page+1,"programmes",items.length,"unique total",seen.size);
