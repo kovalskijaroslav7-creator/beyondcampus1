@@ -13,6 +13,11 @@ export const emptyPassport = {
   citizenship: "", residence: "", residenceStatus: "", languages: [] as string[],
   preferredDestinations: [] as string[], preferredFormat: "Any" as "Any"|"Remote"|"In person"|"Hybrid",
   fundingPreference: "Any" as "Any"|"Funded"|"Part-funded"|"Paid"|"Self-funded",
+  additionalCitizenships: [] as string[], university:"", fieldOfStudy:"", studyYear:null as number|null,
+  languageProficiency:"", academicInterests:[] as string[],careerInterests:[] as string[],
+  skills:[] as string[],experience:"",availableFrom:"",availableUntil:"",
+  budget:null as number|null, fundingRequirements:"",willingToRelocate:null as boolean|null,
+  previousInternationalExperience:"",careerGoals:"",
 };
 export const passportSchema = z.object({
   citizenship: z.string().trim().max(90),
@@ -22,6 +27,22 @@ export const passportSchema = z.object({
   preferredDestinations: z.array(z.string().trim().min(1).max(90)).max(30),
   preferredFormat: z.enum(["Any","Remote","In person","Hybrid"]),
   fundingPreference: z.enum(["Any","Funded","Part-funded","Paid","Self-funded"]),
+  additionalCitizenships:z.array(z.string().trim().min(1).max(90)).max(5).default([]),
+  university:z.string().trim().max(160).default(""),
+  fieldOfStudy:z.string().trim().max(160).default(""),
+  studyYear:z.number().int().min(1).max(15).nullable().default(null),
+  languageProficiency:z.string().trim().max(500).default(""),
+  academicInterests:z.array(z.string().trim().min(1).max(80)).max(25).default([]),
+  careerInterests:z.array(z.string().trim().min(1).max(80)).max(25).default([]),
+  skills:z.array(z.string().trim().min(1).max(80)).max(40).default([]),
+  experience:z.string().trim().max(1500).default(""),
+  availableFrom:z.union([dateOnly,z.literal("")]).default(""),
+  availableUntil:z.union([dateOnly,z.literal("")]).default(""),
+  budget:z.number().int().min(0).max(1000000).nullable().default(null),
+  fundingRequirements:z.string().trim().max(400).default(""),
+  willingToRelocate:z.boolean().nullable().default(null),
+  previousInternationalExperience:z.string().trim().max(1000).default(""),
+  careerGoals:z.string().trim().max(1000).default(""),
 });
 export type StudentPassport = z.infer<typeof passportSchema>;
 
