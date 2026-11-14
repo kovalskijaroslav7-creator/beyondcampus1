@@ -46,7 +46,7 @@ export function mundusListings():Map<string,Listing>{
 export async function ensureStoredListing(id:string){
  await ensureCatalogue();
  if(id.startsWith("himalayas-") && (himalayasSnapshot as {count:number}).count>=1000 && !snapshotListings().has(id))return false;
- if(id.startsWith("mundus-") && !mundusListings().has(id))return false;
+ if(id.startsWith("eacea-mundus-") && !mundusListings().has(id))return false;
  if(await database().prepare("SELECT id FROM opportunities WHERE id=?").bind(id).first())return true;
  const op=snapshotListings().get(id)||mundusListings().get(id);
  if(!op)return false;
@@ -63,9 +63,9 @@ export async function allListings():Promise<Listing[]>{
  const international=mundusListings();
  const combined=new Map<string,Listing>([...snapshots,...international]);
  if(!snapshots.size&&(himalayasSnapshot as {count:number}).count>=1000)
-  for(const row of catalogue)if(!row.id.startsWith("himalayas-")&&!row.id.startsWith("mundus-"))combined.set(row.id,row);
+  for(const row of catalogue)if(!row.id.startsWith("himalayas-")&&!row.id.startsWith("eacea-mundus-"))combined.set(row.id,row);
  for(const row of catalogue){
-   if(row.id.startsWith("himalayas-")||row.id.startsWith("mundus-"))continue;
+   if(row.id.startsWith("himalayas-")||row.id.startsWith("eacea-mundus-"))continue;
    combined.set(row.id,row);
  }
  return [...combined.values()];
@@ -74,7 +74,7 @@ export async function oneListing(id:string):Promise<Listing|null>{
  await ensureCatalogue();const row=await database().prepare("SELECT details,version FROM opportunities WHERE id=?").bind(id).first<{details:string,version:number}>();
  const snapshots=snapshotListings();
  if(id.startsWith("himalayas-")&&(himalayasSnapshot as {count:number}).count>=1000&&!snapshots.has(id))return null;
- if(id.startsWith("mundus-")&&!mundusListings().has(id))return null;
+ if(id.startsWith("eacea-mundus-")&&!mundusListings().has(id))return null;
  return snapshots.get(id)||mundusListings().get(id)||(row?{...JSON.parse(row.details),version:row.version}:null);
 }
 export async function session():Promise<Session>{

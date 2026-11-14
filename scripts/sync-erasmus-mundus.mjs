@@ -46,7 +46,7 @@ const seen=new Map();
 for(let page=0;page<=maxPage;page++){
  const html=page?await download(page):first;
  const items=parsePage(html);
- if(items.length<1)throw Error("Missing programme cards on source page "+page+"; preserving previous snapshot");
+ if(items.length<1){if(seen.size>=150){console.log("Catalogue returned no further records at page",page,"; stopping at",seen.size,"source-backed programmes");break;}throw Error("Missing programme cards on source page "+page+"; preserving previous snapshot");}
  for(const record of items)seen.set(record.id,record);
  console.log("EACEA page",page+1,"programmes",items.length,"unique total",seen.size);
  await pause(550);

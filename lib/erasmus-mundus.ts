@@ -9,7 +9,7 @@ export function mundusOpportunity(p:ErasmusMundusProgramme,checked:string):Oppor
  if(!["https:","http:"].includes(programmeUrl.protocol))return null;
  const secure=programmeUrl.protocol==="https:";
  const result=opportunitySchema.safeParse({
-  id:"mundus-"+p.id,
+  id:"eacea-mundus-"+p.id,
   category:3,title:p.title.slice(0,140),provider:"Erasmus Mundus Joint Masters",
   summary:"Joint Master programme listed in the European Commission's Erasmus Mundus catalogue. Study with partner universities in several countries. Check the consortium for applications and scholarships.",
   country:"Multiple countries",region:"Europe and beyond",subject:"Master's degree",

@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      # Parse multiline official EACEA content blocks and verify each catalogue page
+      # Source pages may end earlier than the published pagination; require 150+ real programmes
       - name: Read 12 official European Commission catalogue pages
         run: node scripts/sync-erasmus-mundus.mjs
       - name: Save actual verified programmes
