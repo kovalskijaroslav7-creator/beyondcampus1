@@ -26,3 +26,21 @@ jobs:
         run: npm run typecheck
       - name: Production build
         run: npm run build
+      - name: HTTP smoke test catalogue and private routes
+        run: |
+          set -euo pipefail
+          npm run dev > /tmp/beyondcampus-dev.log 2>&1 &
+          PID=$!
+          trap 'kill $PID || true' EXIT
+          READY=0
+          for i in $(seq 1 45); do
+            STATUS=$(curl -sS --max-time 5 -o /tmp/beyondcampus-home.html -w '%{http_code}' http://127.0.0.1:5173/ || true)
+            if [ "$STATUS" = "200" ]; then READY=1; break; fi
+            sleep 1
+          done
+          if [ "$READY" != "1" ]; then cat /tmp/beyondcampus-dev.log; exit 1; fi
+          for PATHNAME in explore applications calendar sources profile saved; do
+            curl --fail --silent --show-error --max-time 30 -o /dev/null "http://127.0.0.1:5173/$PATHNAME"
+          done
+          STATUS=$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:5173/api/applications)
+          test "$STATUS" = "401"
