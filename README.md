@@ -1,6 +1,16 @@
 # BeyondCampus
 
-Ireland-first opportunity discovery, built with React 19, TypeScript, Vinext/Vite, Cloudflare Workers and D1 (SQLite). This is the existing MVP implementation.
+Global student and early-career opportunity discovery, built with React 19, TypeScript, Vinext/Vite, Cloudflare Workers and D1 (SQLite). The existing Sites project and its original 14 researched opportunities are preserved.
+
+## Source-backed expansion in this PR
+
+The preview branch now includes **1,797 distinct catalogue records** as of 14 November 2026: **1,600** remotely advertised jobs from Himalayas, **183** Erasmus Mundus Joint Masters from the official European Commission/EACEA catalogue, and **14** original researched programmes. These are real source-linked records, not a claim that 1,797 openings or scholarships are available to every visitor. The university consortium determines admissions, scholarship availability, deadlines and final eligibility. Jobs can have geographic or work-authorisation restrictions.
+
+`data/himalayas-snapshot.json` is refreshed by the daily public-API workflow. `data/erasmus-mundus-snapshot.json` is updated weekly from the official Commission catalogue. Both preserve original destination links, use unique source IDs and fail closed on stale or incomplete data. On the public `/sources` page and `/api/catalogue/stats` users can inspect source attribution and genuine counts.
+
+New draft capabilities include voluntary Student Passport, explainable three-way eligibility, application tracker, truthful application preparation, saved-deadline calendar, opt-in in-app alerts, Ukrainian/Russian/English primary navigation and query aliases, and user-controlled dark mode.
+
+**These changes have not been deployed to the original Sites project.** Apply `0001_student_passports.sql`, `0002_discovery_and_applications.sql`, and `0003_notification_preferences.sql` to its *actual* D1 database before publishing the new code. Validate real sign-in, user isolation and data export/deletion first. See `docs/global-platform-increment-2026-11-14.md`.
 
 ## Run locally
 
@@ -22,6 +32,8 @@ If working in the original recovered directory, its database was initialized man
 ## Checks and production build
 
 ```sh
+npm run verify:snapshot
+npm run verify:mundus
 npm run typecheck
 npm run build
 npm start
