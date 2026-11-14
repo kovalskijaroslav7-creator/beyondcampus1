@@ -61,6 +61,7 @@ export const opportunitySchema = z.object({
   employmentType:z.string().max(40).optional(),
   seniority:z.array(z.string().max(40)).max(8).optional(),
   sourceName:z.string().max(80).optional(),
+  postedAt:dateOnly.optional(),
   // Only populate machine-readable requirements when backed by official source guidance.
   eligibilityRules:z.object({
     citizenships:z.array(z.string().trim().min(1).max(90)).min(1).max(60).optional(),
