@@ -4,7 +4,7 @@ export type ErasmusMundusSnapshot={source:string;catalogueUrl:string;fetchedAt:s
 const officialCatalogue="https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en";
 export function mundusOpportunity(p:ErasmusMundusProgramme,checked:string):Opportunity|null{
  if(!/^\d{6,12}$/.test(p.id))return null;
- if(p.projectUrl!==\`https://erasmus-plus.ec.europa.eu/projects/search/details/\${p.id}\`)return null;
+ if(p.projectUrl !== "https://erasmus-plus.ec.europa.eu/projects/search/details/" + p.id) return null;
  let programmeUrl:URL;try{programmeUrl=new URL(p.programmeUrl);}catch{return null;}
  if(!["https:","http:"].includes(programmeUrl.protocol))return null;
  const secure=programmeUrl.protocol==="https:";
