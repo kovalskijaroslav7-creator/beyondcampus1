@@ -20,6 +20,8 @@ jobs:
         run: npm run install:ci
       - name: Apply all D1 migrations locally
         run: npm run db:local
+      - name: Verify real opportunity snapshot and source links
+        run: npm run verify:snapshot
       - name: TypeScript check
         run: npm run typecheck
       - name: Production build
