@@ -1,0 +1,38 @@
+name: Sync real remote opportunities
+on:
+  schedule:
+    - cron: '17 05 * * *'
+  workflow_dispatch:
+  push:
+    branches: [feat/global-passport-eligibility-20261114]
+    paths:
+      - '.github/workflows/sync-himalayas.yml'
+permissions:
+  contents: write
+concurrency:
+  group: himalayas-snapshot
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Import active, deduplicated remote jobs from licensed public API
+        run: node scripts/sync-himalayas-snapshot.mjs
+      - name: Save verified snapshot without fabricating records
+        run: |
+          if git diff --quiet -- data/himalayas-snapshot.json; then
+            echo 'No source data changes'
+            exit 0
+          fi
+          git config user.name 'beyondcampus-sync[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/himalayas-snapshot.json
+          git commit -m 'data: refresh actual sourced remote jobs'
+          git push
