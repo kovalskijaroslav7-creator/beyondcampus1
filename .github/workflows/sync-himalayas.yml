@@ -23,6 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # Source timestamps are Unix seconds and locations may be plain strings.
       - name: Import active, deduplicated remote jobs from licensed public API
         run: node scripts/sync-himalayas-snapshot.mjs
       - name: Save verified snapshot without fabricating records
