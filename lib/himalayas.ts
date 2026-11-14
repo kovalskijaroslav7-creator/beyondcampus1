@@ -14,7 +14,7 @@ const jobSchema=z.object({
  companyName:z.string().trim().min(1),excerpt:z.string().nullable().optional(),
  applicationLink:z.string().url(),employmentType:z.string().optional(),
  seniority:z.array(z.string()).optional(),categories:z.array(z.string()).optional(),
- parentCategories:z.array(z.string()).optional(),locationRestrictions:z.array(place).default([]),
+ parentCategories:z.array(z.string()).optional(),locationRestrictions:z.array(z.union([z.string().min(1).max(90),place])).default([]),
  timezoneRestrictions:z.array(z.string()).default([]),
  expiryDate:z.number().optional(),pubDate:z.number().optional(),
  minSalary:z.number().nullable().optional(),maxSalary:z.number().nullable().optional(),
@@ -48,9 +48,10 @@ function plain(s:string){return s.replace(/<[^>]*>/g," ").replace(/&amp;/g,"&").
 function secureHttpUrl(s:string){try{const u=new URL(s);return u.protocol==="https:"?u.toString():null;}catch{return null;}}
 export function importHimalayasJob(j:HimalayasJob,now=new Date()):Opportunity|null{
  if(!secureHttpUrl(j.applicationLink))return null;
- if(j.expiryDate&&j.expiryDate<now.getTime())return null;
- const code=j.locationRestrictions.map(x=>x.alpha2?.toUpperCase()).filter((x):x is string=>!!x);
- const places=j.locationRestrictions.map(x=>x.name||x.alpha2).filter(Boolean) as string[];
+ const expiresAt=j.expiryDate?(j.expiryDate<1_000_000_000_000?j.expiryDate*1000:j.expiryDate):null;
+ if(expiresAt&&expiresAt<now.getTime())return null;
+ const code=j.locationRestrictions.map(x=>typeof x==="string"?null:x.alpha2?.toUpperCase()).filter((x):x is string=>!!x);
+ const places=j.locationRestrictions.map(x=>typeof x==="string"?x:(x.name||x.alpha2)).filter(Boolean) as string[];
  const geo=places.length?"Published eligible locations: "+places.join(", "):"The feed shows no country restrictions; verify local work authorisation.";
  const zones=j.timezoneRestrictions.length?"Time-zone restrictions: "+j.timezoneRestrictions.join(", "):"Time-zone restrictions not listed.";
  const money=(j.minSalary!==null&&j.minSalary!==undefined)||(j.maxSalary!==null&&j.maxSalary!==undefined)
@@ -72,7 +73,7 @@ export function importHimalayasJob(j:HimalayasJob,now=new Date()):Opportunity|nu
    geo.slice(0,1450),
    zones.slice(0,1450),
   ],
-  minAge:null,maxAge:null,deadline:j.expiryDate?new Date(j.expiryDate).toISOString().slice(0,10):null,
+  minAge:null,maxAge:null,deadline:expiresAt?new Date(expiresAt).toISOString().slice(0,10):null,
   deadlineNote:j.expiryDate?"Feed expiry date; the employer can close the role earlier.":"No closing date published; confirm with the employer.",
   status:"Open",steps:["Read the complete source listing and check your location eligibility.","Prepare your real CV and required documents.","Apply through the original published application link."],
   sourceUrl:source,applyUrl:j.applicationLink,checked:now.toISOString().slice(0,10),
