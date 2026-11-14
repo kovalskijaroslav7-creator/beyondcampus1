@@ -12,7 +12,7 @@ export function ApplicationsPage({list,viewer,selected}:{list:Listing[];viewer:S
  [notes,setNotes]=useState(""),[loading,setLoading]=useState(true),[pending,setPending]=useState(false),[message,setMessage]=useState("");
  useEffect(()=>{if(!viewer)return;let cancelled=false;fetch("/api/applications",{cache:"no-store"})
    .then(async r=>{if(!r.ok)throw new Error("Unable to load application records.");return r.json();})
-   .then(data=>{if(!cancelled)setRows(data.applications||[]);})
+   .then((data:unknown)=>{if(!cancelled&&data&&typeof data==="object"&&"applications" in data)setRows((data as {applications:Application[]}).applications||[]);})
    .catch(e=>{if(!cancelled)setMessage((e as Error).message);})
    .finally(()=>{if(!cancelled)setLoading(false);});return()=>{cancelled=true;};},[viewer]);
  async function save(){
