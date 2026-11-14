@@ -4,6 +4,7 @@ import {Search,SlidersHorizontal,ChevronDown,ArrowRight,Compass,ScanSearch,X,Arr
 import {categories,shortNames,levels,routeLabel,inAge,matchesLevel,statusOf,statusLabel,type Listing,type Profile} from "@/lib/catalogue";
 import {assessEligibility} from "@/lib/eligibility";
 import {countryCode} from "@/lib/countries";
+import {localizedQueryMatch} from "@/lib/localized-search";
 import {Card,icons,GroupIcon,Modal} from "./ui";
 import {translations,type Language} from "@/lib/i18n";
 type Filters={q:string;category:string;country:string;age:string;level:string;subject:string;funding:string;route:string;deadline:string;status:string;format:string;jobType:string;seniority:string;checkedOnly:string;passportVerdict:string;availableIn:string;sort:string};
@@ -13,8 +14,8 @@ const priority=["susi-student-grant-2026","erasmus-study-exchange","esc-arts-vol
 function rank(o:Listing){const n=priority.indexOf(o.id);return n<0?20+o.category:n;}
 function filterList(list:Listing[],f:Filters,p:Profile){
  const words=f.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
- const out=list.filter(o=>{const s=statusOf(o),text=[o.title,o.summary,o.country,o.region,categories[o.category-1],o.subject,o.provider,o.fundingType,o.route,o.sourceName,o.employmentType,...(o.seniority||[])].join(" ").toLowerCase();
- return words.every(w=>text.includes(w))&&(!f.category||o.category===Number(f.category))&&(!f.country||o.country===f.country)&&(!f.age||inAge(o,Number(f.age)))&&(!f.level||matchesLevel(o,f.level))&&(!f.subject||o.subject===f.subject||o.subject==="All subjects")&&(!f.funding||o.fundingType===f.funding)&&(!f.route||o.route===f.route)&&(!f.status||s===f.status)&&(!f.format||o.format===f.format)&&(!f.jobType||o.employmentType===f.jobType)&&(!f.seniority||o.seniority?.includes(f.seniority))&&(!f.checkedOnly||!["Unverified","Review due"].includes(s))&&(!f.passportVerdict||assessEligibility(o,p).verdict===f.passportVerdict)
+ const out=list.filter(o=>{const s=statusOf(o),text=[o.title,o.summary,o.country,o.region,categories[o.category-1],o.subject,o.provider,o.fundingType,o.route,o.sourceName,o.employmentType,...(o.seniority||[]),...o.funding,...o.eligibility].join(" ").toLowerCase();
+ return words.every(w=>localizedQueryMatch(o,w,text))&&(!f.category||o.category===Number(f.category))&&(!f.country||o.country===f.country)&&(!f.age||inAge(o,Number(f.age)))&&(!f.level||matchesLevel(o,f.level))&&(!f.subject||o.subject===f.subject||o.subject==="All subjects")&&(!f.funding||o.fundingType===f.funding)&&(!f.route||o.route===f.route)&&(!f.status||s===f.status)&&(!f.format||o.format===f.format)&&(!f.jobType||o.employmentType===f.jobType)&&(!f.seniority||o.seniority?.includes(f.seniority))&&(!f.checkedOnly||!["Unverified","Review due"].includes(s))&&(!f.passportVerdict||assessEligibility(o,p).verdict===f.passportVerdict)
  &&(!f.availableIn || (o.format==="Remote"
    ?(o.country==="Remote · Worldwide"||!!countryCode(f.availableIn)&&!!o.eligibilityRules?.residences?.includes(countryCode(f.availableIn)!))
    :(o.country.toLowerCase()===f.availableIn.toLowerCase())))
