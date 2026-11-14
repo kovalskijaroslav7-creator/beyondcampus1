@@ -16,7 +16,7 @@ export const emptyPassport = {
   additionalCitizenships: [] as string[], university:"", fieldOfStudy:"", studyYear:null as number|null,
   languageProficiency:"", academicInterests:[] as string[],careerInterests:[] as string[],
   skills:[] as string[],experience:"",availableFrom:"",availableUntil:"",
-  budget:null as number|null, fundingRequirements:"",willingToRelocate:null as boolean|null,
+  budget:null as number|null,budgetCurrency:"EUR" as "EUR"|"USD"|"GBP"|"Other", fundingRequirements:"",willingToRelocate:null as boolean|null,
   previousInternationalExperience:"",careerGoals:"",
 };
 export const passportSchema = z.object({
@@ -39,6 +39,7 @@ export const passportSchema = z.object({
   availableFrom:z.union([dateOnly,z.literal("")]).default(""),
   availableUntil:z.union([dateOnly,z.literal("")]).default(""),
   budget:z.number().int().min(0).max(1000000).nullable().default(null),
+  budgetCurrency:z.enum(["EUR","USD","GBP","Other"]).default("EUR"),
   fundingRequirements:z.string().trim().max(400).default(""),
   willingToRelocate:z.boolean().nullable().default(null),
   previousInternationalExperience:z.string().trim().max(1000).default(""),
