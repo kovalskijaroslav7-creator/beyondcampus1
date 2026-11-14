@@ -77,7 +77,6 @@ export function importHimalayasJob(j:HimalayasJob,now=new Date()):Opportunity|nu
    zones.slice(0,1450),
   ],
   minAge:null,maxAge:null,deadline:expiresAt?new Date(expiresAt).toISOString().slice(0,10):null,
-  ...(expiresAt?{closesAt:new Date(expiresAt).toISOString()}:{}),
   deadlineNote:j.expiryDate?"Feed expiry date; the employer can close the role earlier.":"No closing date published; confirm with the employer.",
   status:"Open",steps:["Read the complete source listing and check your location eligibility.","Prepare your real CV and required documents.","Apply through the original published application link."],
   sourceUrl:source,applyUrl:j.applicationLink,checked:now.toISOString().slice(0,10),

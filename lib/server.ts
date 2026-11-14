@@ -20,15 +20,11 @@ export async function ensureCatalogue(){
 }
 let snapshotCache:Map<string,Listing>|null=null;
 export function snapshotListings():Map<string,Listing>{
+ if(snapshotCache)return snapshotCache;
+ const map=new Map<string,Listing>();
  const data=himalayasSnapshot as unknown as {fetchedAt:string|null;count:number;jobs:HimalayasJob[]};
  const date=data.fetchedAt&&Number.isFinite(Date.parse(data.fetchedAt))?data.fetchedAt.slice(0,10):null;
- if(!date||data.count<1000||Date.now()-Date.parse(data.fetchedAt!)>=72*3600_000)return new Map();
- if(snapshotCache){
-  for(const [id,o] of snapshotCache)if(o.closesAt && Date.parse(o.closesAt)<=Date.now())snapshotCache.delete(id);
-  return snapshotCache;
- }
- const map=new Map<string,Listing>();
- if(date)for(const raw of data.jobs){
+ if(date && data.count>=1000 && Date.now()-Date.parse(data.fetchedAt!)<72*3600_000)for(const raw of data.jobs){
    const op=importHimalayasJob(raw,new Date());
    if(op)map.set(op.id,{...op,checked:date,version:1});
  }
@@ -37,11 +33,10 @@ export function snapshotListings():Map<string,Listing>{
 }
 let mundusCache:Map<string,Listing>|null=null;
 export function mundusListings():Map<string,Listing>{
- const data=erasmusSnapshot as ErasmusMundusSnapshot;
- if(!data.fetchedAt||!Number.isFinite(Date.parse(data.fetchedAt))||Date.now()-Date.parse(data.fetchedAt)>=35*86400000)return new Map();
  if(mundusCache)return mundusCache;
  const map=new Map<string,Listing>();
- if(data.fetchedAt)
+ const data=erasmusSnapshot as ErasmusMundusSnapshot;
+ if(data.fetchedAt&&Number.isFinite(Date.parse(data.fetchedAt))&&Date.now()-Date.parse(data.fetchedAt)<35*86400000)
   for(const record of data.programmes){
    const op=mundusOpportunity(record,data.fetchedAt.slice(0,10));
    if(op)map.set(op.id,{...op,version:1});
