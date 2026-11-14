@@ -1,3 +1,4 @@
+import {countryCode} from "./countries";
 import {z} from "zod";
 import {opportunitySchema,type Opportunity} from "./catalogue";
 
@@ -50,7 +51,8 @@ export function importHimalayasJob(j:HimalayasJob,now=new Date()):Opportunity|nu
  if(!secureHttpUrl(j.applicationLink))return null;
  const expiresAt=j.expiryDate?(j.expiryDate<1_000_000_000_000?j.expiryDate*1000:j.expiryDate):null;
  if(expiresAt&&expiresAt<now.getTime())return null;
- const code=j.locationRestrictions.map(x=>typeof x==="string"?null:x.alpha2?.toUpperCase()).filter((x):x is string=>!!x);
+ const mapped=j.locationRestrictions.map(x=>typeof x==="string"?countryCode(x):(x.alpha2?.toUpperCase()||countryCode(x.name||"")));
+ const code=mapped.every(Boolean)?[...new Set(mapped as string[])]:[];
  const places=j.locationRestrictions.map(x=>typeof x==="string"?x:(x.name||x.alpha2)).filter(Boolean) as string[];
  const geo=places.length?"Published eligible locations: "+places.join(", "):"The feed shows no country restrictions; verify local work authorisation.";
  const zones=j.timezoneRestrictions.length?"Time-zone restrictions: "+j.timezoneRestrictions.join(", "):"Time-zone restrictions not listed.";
