@@ -35,7 +35,14 @@ export function ApplicationsPage({list,viewer,selected}:{list:Listing[];viewer:S
  <div className="formgrid"><label>Progress<select value={status} onChange={e=>setStatus(e.target.value)}>{statuses.map(s=><option key={s}>{s}</option>)}</select></label></div>
  <label>Private notes<textarea maxLength={2000} rows={4} placeholder="What documents are needed? What did the recruiter say?" value={notes} onChange={e=>setNotes(e.target.value)}/></label>
  <button className="blue" disabled={pending||!choice}>Save progress</button></form>
- <section className="sheet"><h2>Your applications ({rows.length})</h2>
+ <section className="sheet"><h2>Your applications ({rows.length})</h2><div className="actions" style={{justifyContent:"flex-end"}}>
+ <button type="button" className="textbtn" disabled={!rows.length} onClick={()=>{
+ const cols=["Opportunity","Provider","Status","Notes","Updated at"];
+ const clean=(v:string)=>{let value=v.replace(/\r?\n/g," ");if(/^[=+@-]/.test(value))value="'"+value;return '"'+value.replace(/"/g,'""')+'"';};
+ const records=[cols,...rows.map(a=>[a.title,a.provider,a.status,a.notes,a.updatedAt])];
+ const blob=new Blob(["\uFEFF"+records.map(row=>row.map(clean).join(",")).join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"});
+ const link=URL.createObjectURL(blob),a=document.createElement("a");a.href=link;a.download="beyondcampus-applications.csv";a.click();setTimeout(()=>URL.revokeObjectURL(link),1500);
+ }}>Export applications CSV</button></div>
  {loading?<p>Loading saved applications…</p>:rows.length===0?<p>Nothing tracked yet. Select an opportunity above to begin.</p>:
  <div className="editorlist">{rows.map(a=>{const o=list.find(x=>x.id===a.id);return <div key={a.id}>
  <div><b>{a.title}</b><small>{a.provider} · {a.status} · {new Date(a.updatedAt).toLocaleDateString("en-IE")}</small>
