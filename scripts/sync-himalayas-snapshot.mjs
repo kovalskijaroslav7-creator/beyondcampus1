@@ -26,6 +26,7 @@ for(;page<limitPages && jobs.length<goal;page++){
  }
  const data=await response.json();
  if(!Array.isArray(data.jobs)||!data.jobs.length)break;
+ if(page===0){const j=data.jobs[0];console.log("Source response fields:",Object.keys(j||{}).join(", "));console.log("First listing debug:",JSON.stringify({guid:j?.guid,title:j?.title,companyName:j?.companyName,applicationLink:j?.applicationLink,expiryDate:j?.expiryDate,locationRestrictions:j?.locationRestrictions}).slice(0,700));}
  if(total===null)total=data.totalCount??null;
  for(const j of data.jobs){
   if(typeof j.guid!=="string"||!j.guid||seen.has(j.guid)||!j.title||!j.companyName||!isSafeHttps(j.applicationLink))continue;
