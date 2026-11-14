@@ -48,3 +48,11 @@ export const applications = sqliteTable("applications", {
   provider:text("provider").notNull(),
   updatedAt:text("updated_at").notNull(),
 },t=>[primaryKey({columns:[t.userId,t.opportunityId]}),index("applications_user_status").on(t.userId,t.status)]);
+
+export const notificationPreferences = sqliteTable("notification_preferences", {
+  userId:text("user_id").primaryKey().references(()=>profiles.userId,{onDelete:"cascade"}),
+  newMatches:integer("new_matches").notNull().default(0),
+  deadlineAlerts:integer("deadline_alerts").notNull().default(0),
+  fundingAlerts:integer("funding_alerts").notNull().default(0),
+  lastViewedAt:text("last_viewed_at"),
+});
