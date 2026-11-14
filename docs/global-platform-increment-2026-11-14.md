@@ -6,11 +6,12 @@ Sites project ID: `appgprj_6aec57ae70e08191adfccb5d1430967a`.
 Stack: Vinext/React, Cloudflare Workers, D1. No Supabase switch or new project.
 
 ## Implemented (code and snapshot)
-- 14 inherited editorial programme records preserved.
+- 14 inherited editorial programme records preserved, including the existing Mundus Journalism listing.
 - **1,600 unique actual remote jobs** imported from the official Himalayas public JSON API into `data/himalayas-snapshot.json` on 2026-11-14. These are jobs in a source feed, not 1,600 scholarships or 1,600 personally eligible positions.
 - Daily GitHub Actions snapshot synchronisation, sourced HTTPS links, deduplication, active expiry checks, source credit, current source timestamps and a three-day freshness fail-closed limit. A failed refresh keeps the last good file, but the site hides stale external jobs.
 - Geographic enrichment searches worldwide listings and countries relevant to Ukraine, Ireland and the wider region; as of 2026-11-14, 302 source items show no location restrictions and 203 include a target-market or Irish residence location. These are location-listing matches, not verified work authorisation.
-- Server-side catalogue merges the official-source snapshot with D1 editorial records. Snapshot jobs can be saved in D1 on demand. Source-managed entries do not overwrite original editorial records.
+- **183 distinct Erasmus Mundus Joint Masters** imported directly from the European Commission / EACEA official catalogue on 2026-11-14, each with a unique EU project ID and consortium/source links. They are study programmes, not 183 confirmed open or funded applications.
+- Server-side catalogue merges both dated source snapshots with D1 editorial records. Snapshot jobs can be saved in D1 on demand. Source-managed entries do not overwrite original editorial records.
 - Optional expanded Student Passport, account-scoped persistent data, export and erasure.
 - Three-way eligibility checker and explained criteria, with unknown criteria never guessed. Citizenship, residence and work authorisation are separate.
 - Account-scoped application tracker, statuses and notes, preserved even if a remote listing expires.
@@ -30,6 +31,9 @@ Stack: Vinext/React, Cloudflare Workers, D1. No Supabase switch or new project.
 - `0003_notification_preferences.sql` — per-user consent settings for in-app updates.
 - Existing editor, profile, shortlist, 14 editorial entries, and authentication integrations preserved.
 
+## Current record counts
+1,600 sourced remote vacancies + 183 sourced Erasmus Mundus Master's programmes + 14 original editorial listings = 1,797 individually sourced or editorial records. Programme scholarship availability is unknown unless checked on each consortium site.
+
 ## Validation
 GitHub Actions `.github/workflows/validate.yml`:
 - Clean locked dependency install
@@ -44,7 +48,7 @@ Do not claim a step succeeded until its workflow result is green.
 - **Not deployed to the original Sites hosting project yet.** GitHub sync and commits do not imply Sites publication.
 - **Do not merge/publish before applying both new D1 migrations to the actual production database.** Live user, permissions and data persistence need hosted tests.
 - Jobs are a third-party sourced feed and may require work authorisation or specific residence. Provider confirmation is still needed.
-- Not a completed all-category international database: new scholarships, ESC, exchanges, conferences and grants still need their own permitted source integrations and genuine records.
+- Not a completed all-category international database: official Erasmus Mundus study programmes are now sourced, but ESC volunteering, most youth exchanges, conferences and separate grants still require new source adapters.
 - Translations are partial: provider-authored content is not machine-translated automatically.
 - No automated email/push notifications or fully AI-generated cover letters; an opt-in in-app centre, in-app dates and truthful user-driven drafts are available.
 - No automatic application submission; user authorisation remains essential.
