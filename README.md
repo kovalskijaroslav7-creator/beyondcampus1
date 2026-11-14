@@ -12,7 +12,7 @@ New draft capabilities include voluntary Student Passport, explainable three-way
 
 **These changes have not been deployed to the original Sites project.** Apply `0001_student_passports.sql`, `0002_discovery_and_applications.sql`, and `0003_notification_preferences.sql` to its *actual* D1 database before publishing the new code. Validate real sign-in, user isolation and data export/deletion first. See `docs/global-platform-increment-2026-11-14.md`.
 
-## Run locally
+For a production release, follow [the safe D1 + Sites launch runbook](docs/LAUNCH_RUNBOOK.md) rather than merging code without migrations.\n\n## Run locally
 
 Install Node.js 22.13 or newer and npm, then download this repository or clone it.
 
