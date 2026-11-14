@@ -1,6 +1,6 @@
 import { env } from "cloudflare:workers";
 import seed from "@/data/opportunities.json";
-import { emptyProfile, opportunitySchema, type Listing, type Profile, type Session, type Saved } from "./catalogue";
+import { emptyProfile,passportSchema, opportunitySchema, type Listing, type Profile, type Session, type Saved } from "./catalogue";
 import { getChatGPTUser } from "@/app/chatgpt-auth";
 
 export function database(){if(!env.DB)throw new Error("The catalogue database is unavailable.");return env.DB;}
@@ -31,8 +31,8 @@ export async function session():Promise<Session>{
 }
 export async function userData(s:Session):Promise<{profile:Profile;saved:Saved[]}>{
  if(!s)return {profile:emptyProfile,saved:[]};
- const db=database();const [profile,items]=await db.batch([db.prepare("SELECT age,level,interests FROM profiles WHERE user_id=?").bind(s.userId),db.prepare("SELECT opportunity_id AS id,reminder FROM saved WHERE user_id=? ORDER BY created DESC").bind(s.userId)]);
- const p=profile.results[0] as {age:number|null;level:string|null;interests:string}|undefined;return {profile:p?{age:p.age as number|null,level:String(p.level||""),interests:JSON.parse(String(p.interests))}:emptyProfile,saved:items.results as unknown as Saved[]};
+ const db=database();const [profile,items,passport]=await db.batch([db.prepare("SELECT age,level,interests FROM profiles WHERE user_id=?").bind(s.userId),db.prepare("SELECT opportunity_id AS id,reminder FROM saved WHERE user_id=? ORDER BY created DESC").bind(s.userId),db.prepare("SELECT details FROM student_passports WHERE user_id=?").bind(s.userId)]);
+ const p=profile.results[0] as {age:number|null;level:string|null;interests:string}|undefined;const passportRow=passport.results[0] as {details:string}|undefined;const personal=passportRow?passportSchema.safeParse(JSON.parse(passportRow.details)):null;const extra=personal?.success?personal.data:emptyProfile.passport;return {profile:p?{age:p.age as number|null,level:String(p.level||""),interests:JSON.parse(String(p.interests)),passport:extra}:{...emptyProfile,passport:extra},saved:items.results as unknown as Saved[]};
 }
 export async function pageData(){
  const [list,viewer]=await Promise.all([allListings(),session()]);
