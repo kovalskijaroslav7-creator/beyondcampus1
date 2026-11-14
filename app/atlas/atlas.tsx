@@ -5,17 +5,18 @@ import {Directory} from "./directory";
 import {Compare,Detail} from "./detail";
 import {ProfilePage,SavedPage} from "./account";
 import {Editor} from "./editor";
+import {ApplicationsPage} from "./applications";
 import {Guide,Privacy} from "./guide";
 import {Mark,Modal,send,signIn} from "./ui";
 import type {Listing,Session,Saved,Profile} from "@/lib/catalogue";
-export type View="home"|"explore"|"saved"|"profile"|"detail"|"admin"|"compare"|"guide"|"privacy";
+export type View="home"|"explore"|"saved"|"profile"|"detail"|"admin"|"compare"|"guide"|"privacy"|"applications";
 type Props={view:View;list:Listing[];viewer:Session;saved:Saved[];profile:Profile;detail?:Listing;initial?:Record<string,string>};
 export default function Atlas(props:Props){
  const {view,viewer,list,detail,initial={}}=props;const [saved,setSaved]=useState(props.saved),[profile,setProfile]=useState(props.profile),[notice,setNotice]=useState(""),[login,setLogin]=useState(""),[busy,setBusy]=useState(false),[menu,setMenu]=useState(false);
  useEffect(()=>{if(!notice)return;const timer=setTimeout(()=>setNotice(""),5500);return()=>clearTimeout(timer);},[notice]);
  async function toggle(o:Listing){if(!viewer){setLogin(o.title);return;}if(busy)return;setBusy(true);const had=saved.some(s=>s.id===o.id);
  try{await send("/api/saved/"+o.id,had?"DELETE":"PUT",had?undefined:{});setSaved(prev=>had?prev.filter(s=>s.id!==o.id):[...prev,{id:o.id,reminder:null}]);setNotice(had?"Removed from saved opportunities.":"Added to saved opportunities.");}catch(e){setNotice((e as Error).message);}finally{setBusy(false);}}
- const nav=[["/","Discover",["home","explore","detail"]],["/saved","Saved",["saved"]],["/guide","Field guide",["guide"]]] as const;
+ const nav=[["/","Discover",["home","explore","detail"]],["/saved","Saved",["saved"]],["/applications","Applications",["applications"]],["/guide","Field guide",["guide"]]] as const;
  return <><a className="skip" href="#main">Skip to content</a><header className="topbar"><div className="wrap navwrap"><Mark/><nav aria-label="Main navigation" className={menu?"shown":""}>{nav.map(([href,name,views])=><a key={href} href={href} className={(views as readonly string[]).includes(view)?"current":""} aria-current={(views as readonly string[]).includes(view)?"page":undefined}>{name==="Saved"&&<Bookmark size={15}/>} {name}{name==="Saved"&&saved.length>0&&<small>{saved.length}</small>}</a>)}</nav><div className="navright"><span className="edition"><i/> Global opportunities</span><a className="signbtn" target="_top" href={viewer?"/profile":signIn("/profile")}>{viewer?<UserRound size={15}/>:null}{viewer?"My profile":"Sign in"}{!viewer&&<ArrowUpRight size={15}/>}</a><button className="mobmenu iconbtn" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-label="Navigation menu">{menu?<X/>:<Menu/>}</button></div></div></header>
  <main id="main">{(view==="home"||view==="explore")&&<Directory home={view==="home"} initial={initial} list={list} saved={saved.map(s=>s.id)} onSave={toggle} busy={busy}/>}
  {view==="detail"&&detail&&<Detail o={detail} profile={profile} saved={saved.some(s=>s.id===detail.id)} onSave={toggle} busy={busy}/>}
@@ -23,6 +24,7 @@ export default function Atlas(props:Props){
  {view==="saved"&&<SavedPage list={list} saved={saved} viewer={viewer} onSave={toggle} busy={busy} update={setSaved} notify={setNotice}/>}
  {view==="profile"&&<ProfilePage list={list} viewer={viewer} profile={profile} update={setProfile} notify={setNotice}/>}
  {view==="admin"&&<Editor viewer={viewer} list={list} notify={setNotice}/>}
+ {view==="applications"&&<ApplicationsPage list={list} viewer={viewer} selected={initial.add}/>}
  {view==="guide"&&<Guide/>}{view==="privacy"&&<Privacy/>}</main>
  <footer><div className="wrap foot"><Mark/><div><a href="/compare">Compare</a><a href="/guide">Field guide</a><a href="/privacy">Privacy & credits</a>{viewer?.editor&&<a href="/admin">Editorial</a>}</div></div></footer>
  {notice&&<div className="toast" role="status">{notice}<button aria-label="Dismiss message" onClick={()=>setNotice("")}><X size={14}/></button></div>}
