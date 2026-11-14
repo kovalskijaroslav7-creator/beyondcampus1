@@ -49,7 +49,7 @@ export async function allListings():Promise<Listing[]>{
  const combined=new Map<string,Listing>(snapshots);
  for(const row of catalogue){
    if(row.id.startsWith("himalayas-")&&!snapshots.has(row.id))continue;
-   combined.set(row.id,row);
+   if(!row.id.startsWith("himalayas-"))combined.set(row.id,row);
  }
  return [...combined.values()];
 }
@@ -57,7 +57,7 @@ export async function oneListing(id:string):Promise<Listing|null>{
  await ensureCatalogue();const row=await database().prepare("SELECT details,version FROM opportunities WHERE id=?").bind(id).first<{details:string,version:number}>();
  const snapshots=snapshotListings();
  if(id.startsWith("himalayas-")&&(himalayasSnapshot as {count:number}).count>=1000&&!snapshots.has(id))return null;
- return row?{...JSON.parse(row.details),version:row.version}:snapshots.get(id)||null;
+ return snapshots.get(id)||(row?{...JSON.parse(row.details),version:row.version}:null);
 }
 export async function session():Promise<Session>{
  const user=await getChatGPTUser();if(!user)return null;
