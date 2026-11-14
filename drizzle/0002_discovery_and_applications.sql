@@ -24,10 +24,11 @@ CREATE TABLE IF NOT EXISTS applications (
   opportunity_id TEXT NOT NULL,
   status TEXT NOT NULL DEFAULT 'Interested',
   notes TEXT NOT NULL DEFAULT '',
+  title TEXT NOT NULL,
+  provider TEXT NOT NULL,
   updated_at TEXT NOT NULL,
   PRIMARY KEY(user_id,opportunity_id),
-  FOREIGN KEY(user_id) REFERENCES profiles(user_id) ON DELETE CASCADE,
-  FOREIGN KEY(opportunity_id) REFERENCES opportunities(id) ON DELETE CASCADE
+  FOREIGN KEY(user_id) REFERENCES profiles(user_id) ON DELETE CASCADE
 );
 --> statement-breakpoint
 CREATE INDEX IF NOT EXISTS applications_user_status ON applications(user_id,status);
