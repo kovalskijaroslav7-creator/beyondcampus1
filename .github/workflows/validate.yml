@@ -1,7 +1,7 @@
 name: BeyondCampus validation
 on:
   push:
-    branches: [main, feat/global-passport-eligibility-20261114]
+    branches: [main]
   pull_request:
     branches: [main]
 permissions:
