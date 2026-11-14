@@ -1,6 +1,8 @@
 import { env } from "cloudflare:workers";
 import seed from "@/data/opportunities.json";
 import himalayasSnapshot from "@/data/himalayas-snapshot.json";
+import erasmusSnapshot from "@/data/erasmus-mundus-snapshot.json";
+import {mundusOpportunity,type ErasmusMundusSnapshot} from "./erasmus-mundus";
 import {importHimalayasJob,type HimalayasJob} from "./himalayas";
 import { emptyProfile,passportSchema, opportunitySchema, type Listing, type Profile, type Session, type Saved } from "./catalogue";
 import { getChatGPTUser } from "@/app/chatgpt-auth";
@@ -29,11 +31,24 @@ export function snapshotListings():Map<string,Listing>{
  snapshotCache=map;
  return map;
 }
+let mundusCache:Map<string,Listing>|null=null;
+export function mundusListings():Map<string,Listing>{
+ if(mundusCache)return mundusCache;
+ const map=new Map<string,Listing>();
+ const data=erasmusSnapshot as ErasmusMundusSnapshot;
+ if(data.fetchedAt&&Number.isFinite(Date.parse(data.fetchedAt))&&Date.now()-Date.parse(data.fetchedAt)<35*86400000)
+  for(const record of data.programmes){
+   const op=mundusOpportunity(record,data.fetchedAt.slice(0,10));
+   if(op)map.set(op.id,{...op,version:1});
+  }
+ mundusCache=map;return map;
+}
 export async function ensureStoredListing(id:string){
  await ensureCatalogue();
  if(id.startsWith("himalayas-") && (himalayasSnapshot as {count:number}).count>=1000 && !snapshotListings().has(id))return false;
+ if(id.startsWith("mundus-") && !mundusListings().has(id))return false;
  if(await database().prepare("SELECT id FROM opportunities WHERE id=?").bind(id).first())return true;
- const op=snapshotListings().get(id);
+ const op=snapshotListings().get(id)||mundusListings().get(id);
  if(!op)return false;
  await database().prepare("INSERT OR IGNORE INTO opportunities(id,category,country,funding,route,deadline,details) VALUES(?,?,?,?,?,?,?)")
   .bind(op.id,op.category,op.country,op.fundingType,op.route,op.deadline,JSON.stringify(op)).run();
@@ -45,11 +60,13 @@ export async function allListings():Promise<Listing[]>{
  const {results}=await database().prepare("SELECT details, version FROM opportunities ORDER BY category,id").all<{details:string,version:number}>();
  const catalogue=results.map(r=>({...JSON.parse(r.details),version:r.version}) as Listing);
  const snapshots=snapshotListings();
- if(!snapshots.size)return (himalayasSnapshot as {count:number}).count>=1000?catalogue.filter(o=>!o.id.startsWith("himalayas-")):catalogue;
- const combined=new Map<string,Listing>(snapshots);
+ const international=mundusListings();
+ const combined=new Map<string,Listing>([...snapshots,...international]);
+ if(!snapshots.size&&(himalayasSnapshot as {count:number}).count>=1000)
+  for(const row of catalogue)if(!row.id.startsWith("himalayas-")&&!row.id.startsWith("mundus-"))combined.set(row.id,row);
  for(const row of catalogue){
-   if(row.id.startsWith("himalayas-")&&!snapshots.has(row.id))continue;
-   if(!row.id.startsWith("himalayas-"))combined.set(row.id,row);
+   if(row.id.startsWith("himalayas-")||row.id.startsWith("mundus-"))continue;
+   combined.set(row.id,row);
  }
  return [...combined.values()];
 }
@@ -57,7 +74,8 @@ export async function oneListing(id:string):Promise<Listing|null>{
  await ensureCatalogue();const row=await database().prepare("SELECT details,version FROM opportunities WHERE id=?").bind(id).first<{details:string,version:number}>();
  const snapshots=snapshotListings();
  if(id.startsWith("himalayas-")&&(himalayasSnapshot as {count:number}).count>=1000&&!snapshots.has(id))return null;
- return snapshots.get(id)||(row?{...JSON.parse(row.details),version:row.version}:null);
+ if(id.startsWith("mundus-")&&!mundusListings().has(id))return null;
+ return snapshots.get(id)||mundusListings().get(id)||(row?{...JSON.parse(row.details),version:row.version}:null);
 }
 export async function session():Promise<Session>{
  const user=await getChatGPTUser();if(!user)return null;

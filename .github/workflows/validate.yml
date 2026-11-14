@@ -22,6 +22,8 @@ jobs:
         run: npm run db:local
       - name: Verify real opportunity snapshot and source links
         run: npm run verify:snapshot
+      - name: Verify official Erasmus Mundus source records
+        run: npm run verify:mundus
       - name: TypeScript check
         run: npm run typecheck
       - name: Production build
