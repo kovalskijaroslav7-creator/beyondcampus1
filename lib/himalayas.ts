@@ -69,6 +69,7 @@ export function importHimalayasJob(j:HimalayasJob,now=new Date()):Opportunity|nu
   summary:plain(j.excerpt||j.title+" — remote vacancy.").slice(0,650),
   levels:["Not specified"],fundingType:detail,funding:[money,geo.slice(0,1500),zones.slice(0,1500)],
   format:"Remote",employmentType:j.employmentType||"Other",seniority:j.seniority||[],sourceName:"Himalayas",
+  ...(j.pubDate&&Number.isFinite(j.pubDate)?{postedAt:new Date(j.pubDate<1e12?j.pubDate*1000:j.pubDate).toISOString().slice(0,10)}:{}),
   route:"Direct",routeNote:"Use the original applicationLink provided by Himalayas. Confirm job details with the employer.",
   eligibility:[
    "Check the employer's requirements for qualifications, experience, residence and work authorisation.",
