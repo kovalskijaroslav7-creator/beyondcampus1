@@ -30,7 +30,8 @@ for(;page<limitPages && jobs.length<goal;page++){
  if(total===null)total=data.totalCount??null;
  for(const j of data.jobs){
   if(typeof j.guid!=="string"||!j.guid||seen.has(j.guid)||!j.title||!j.companyName||!isSafeHttps(j.applicationLink))continue;
-  if(j.expiryDate&&Number(j.expiryDate)<Date.now())continue;
+  const expires=j.expiryDate?(Number(j.expiryDate)<1_000_000_000_000?Number(j.expiryDate)*1000:Number(j.expiryDate)):null;
+  if(expires&&expires<Date.now())continue;
   seen.add(j.guid);
   jobs.push({
    guid:j.guid,title:String(j.title).slice(0,140),companyName:String(j.companyName).slice(0,160),
@@ -40,7 +41,7 @@ for(;page<limitPages && jobs.length<goal;page++){
    seniority:Array.isArray(j.seniority)?j.seniority.slice(0,8):[],
    parentCategories:Array.isArray(j.parentCategories)?j.parentCategories.slice(0,10):[],
    categories:Array.isArray(j.categories)?j.categories.slice(0,10):[],
-   locationRestrictions:Array.isArray(j.locationRestrictions)?j.locationRestrictions.slice(0,60).map(p=>({name:String(p.name||"").slice(0,90),alpha2:String(p.alpha2||"").slice(0,2)})):[],
+   locationRestrictions:Array.isArray(j.locationRestrictions)?j.locationRestrictions.slice(0,60).map(p=>typeof p==="string"?p.slice(0,90):({name:String(p.name||"").slice(0,90),alpha2:String(p.alpha2||"").slice(0,2)})):[],
    timezoneRestrictions:Array.isArray(j.timezoneRestrictions)?j.timezoneRestrictions.slice(0,24):[],
    pubDate:Number(j.pubDate)||undefined,expiryDate:Number(j.expiryDate)||undefined,
    minSalary:typeof j.minSalary==="number"?j.minSalary:null,
