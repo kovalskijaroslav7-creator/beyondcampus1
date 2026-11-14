@@ -35,7 +35,7 @@ export default function Atlas(props:Props){
  {view==="calendar"&&<CalendarPage list={list} saved={saved} viewer={viewer}/>}
  {view==="notifications"&&<NotificationsPage viewer={viewer}/>}
  {view==="guide"&&<Guide/>}{view==="privacy"&&<Privacy/>}</main>
- <footer><div className="wrap foot"><Mark/><div><a href="/compare">Compare</a><a href="/guide">Field guide</a><a href="/privacy">Privacy & credits</a><a href="/sources">Sources</a>{viewer?.editor&&<a href="/admin">Editorial</a>}</div></div></footer>
+ <footer><div className="wrap foot"><Mark/><div><a href="/compare">Compare</a><a href="/guide">Field guide</a><a href="/privacy">Privacy & credits</a><a href="/sources">Sources</a><a href="/insights">Insights</a>{viewer?.editor&&<a href="/admin">Editorial</a>}</div></div></footer>
  {notice&&<div className="toast" role="status">{notice}<button aria-label="Dismiss message" onClick={()=>setNotice("")}><X size={14}/></button></div>}
  {login&&<Modal title="Save this opportunity" onClose={()=>setLogin("")}><p>Sign in to add <strong>{login}</strong> to your shortlist and set a reminder for later.</p><div className="actions"><button className="outline" onClick={()=>setLogin("")}>Keep exploring</button><a className="blue" target="_top" href={signIn(location.pathname+location.search)}>Continue with ChatGPT <ArrowRight size={15}/></a></div></Modal>}</>;
 }
