@@ -43,7 +43,7 @@ const seen=new Map();
 for(let page=0;page<=maxPage;page++){
  const html=page?await download(page):first;
  const items=parsePage(html);
- if(page===0){const rawCards=[...html.matchAll(/<article\\s+class="ecl-card"[^>]*>([\\s\\S]*?)<\\/article>/g)];console.log("DEBUG",JSON.stringify({htmlLength:html.length,rawCards:rawCards.length,firstCard:rawCards[0]?.[0].slice(0,1900),itemCount:items.length}));}
+ if(page===0)console.log("EACEA HTML CARD DEBUG",JSON.stringify({length:html.length,cardIndicators:html.split("<article class=\"ecl-card\"").length-1,hasTitle:html.includes("ecl-content-block__title"),hasProject:html.includes("projects/search/details"),sample:html.slice(html.indexOf("ecl-content-block__title")-75,html.indexOf("ecl-content-block__title")+550)}));
  if(items.length<1)throw Error("Missing programme cards on source page "+page+"; preserving previous snapshot");
  for(const record of items)seen.set(record.id,record);
  console.log("EACEA page",page+1,"programmes",items.length,"unique total",seen.size);
