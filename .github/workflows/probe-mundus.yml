@@ -17,3 +17,4 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/probe-eacea.mjs
+      # Inspect available RSS pagination and programme-link structure
