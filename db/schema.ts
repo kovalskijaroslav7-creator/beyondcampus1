@@ -22,3 +22,29 @@ export const studentPassports = sqliteTable("student_passports", {
   userId: text("user_id").primaryKey().references(() => profiles.userId, {onDelete:"cascade"}),
   details: text("details").notNull(),
 });
+
+export const sourceSyncState = sqliteTable("source_sync_state", {
+  sourceKey: text("source_key").primaryKey(),
+  cursor: text("cursor"),
+  runId: text("run_id").notNull(),
+  pages: integer("pages").notNull().default(0),
+  imported: integer("imported").notNull().default(0),
+  finishedAt: text("finished_at"),
+  updatedAt: text("updated_at").notNull(),
+});
+export const externalSourceItems = sqliteTable("external_source_items", {
+  opportunityId: text("opportunity_id").primaryKey().references(()=>opportunities.id,{onDelete:"cascade"}),
+  sourceKey: text("source_key").notNull(),
+  externalId: text("external_id").notNull(),
+  lastSeenRun: text("last_seen_run").notNull(),
+  lastSeenAt: text("last_seen_at").notNull(),
+},t=>[index("source_external_unique").on(t.sourceKey,t.externalId)]);
+export const applications = sqliteTable("applications", {
+  userId:text("user_id").notNull().references(()=>profiles.userId,{onDelete:"cascade"}),
+  opportunityId:text("opportunity_id").notNull(),
+  status:text("status").notNull().default("Interested"),
+  notes:text("notes").notNull().default(""),
+  title:text("title").notNull(),
+  provider:text("provider").notNull(),
+  updatedAt:text("updated_at").notNull(),
+},t=>[primaryKey({columns:[t.userId,t.opportunityId]}),index("applications_user_status").on(t.userId,t.status)]);
