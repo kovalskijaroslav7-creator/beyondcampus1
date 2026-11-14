@@ -59,7 +59,9 @@ export function importHimalayasJob(j:HimalayasJob,now=new Date()):Opportunity|nu
  const money=(j.minSalary!==null&&j.minSalary!==undefined)||(j.maxSalary!==null&&j.maxSalary!==undefined)
  ?`Published salary: ${j.minSalary??"not stated"}–${j.maxSalary??"not stated"} ${j.currency||""} per ${j.salaryPeriod||"stated period"}.`
  :"Salary amount not provided in the feed.";
- const detail=j.employmentType==="Volunteer"?"Varies":"Paid";
+ // A job title alone never proves remuneration. Only published salary figures support a Paid label.
+ const knownPay=Number.isFinite(j.minSalary)||Number.isFinite(j.maxSalary);
+ const detail=j.employmentType==="Volunteer"?"Varies":knownPay?"Paid":"Varies";
  const source=secureHttpUrl(j.guid)?.startsWith("https://himalayas.app/")?j.guid:"https://himalayas.app";
  const o={
   id:"himalayas-"+fnv1a(j.guid)+"-"+fnv1a(j.companyName+":"+j.title),
