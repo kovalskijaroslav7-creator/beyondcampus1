@@ -1,5 +1,7 @@
 import { env } from "cloudflare:workers";
 import seed from "@/data/opportunities.json";
+import himalayasSnapshot from "@/data/himalayas-snapshot.json";
+import {importHimalayasJob,type HimalayasJob} from "./himalayas";
 import { emptyProfile,passportSchema, opportunitySchema, type Listing, type Profile, type Session, type Saved } from "./catalogue";
 import { getChatGPTUser } from "@/app/chatgpt-auth";
 
@@ -14,14 +16,47 @@ export async function ensureCatalogue(){
  });
  await db.batch([...statements,db.prepare("INSERT OR IGNORE INTO catalogue_imports(id) VALUES(?)").bind(seedVersion)]);
 }
+let snapshotCache:Map<string,Listing>|null=null;
+export function snapshotListings():Map<string,Listing>{
+ if(snapshotCache)return snapshotCache;
+ const map=new Map<string,Listing>();
+ const data=himalayasSnapshot as unknown as {fetchedAt:string|null;count:number;jobs:HimalayasJob[]};
+ const date=data.fetchedAt&&Number.isFinite(Date.parse(data.fetchedAt))?data.fetchedAt.slice(0,10):null;
+ if(date && data.count>=1000)for(const raw of data.jobs){
+   const op=importHimalayasJob(raw,new Date());
+   if(op)map.set(op.id,{...op,checked:date,version:1});
+ }
+ snapshotCache=map;
+ return map;
+}
+export async function ensureStoredListing(id:string){
+ await ensureCatalogue();
+ if(await database().prepare("SELECT id FROM opportunities WHERE id=?").bind(id).first())return true;
+ const op=snapshotListings().get(id);
+ if(!op)return false;
+ await database().prepare("INSERT OR IGNORE INTO opportunities(id,category,country,funding,route,deadline,details) VALUES(?,?,?,?,?,?,?)")
+  .bind(op.id,op.category,op.country,op.fundingType,op.route,op.deadline,JSON.stringify(op)).run();
+ return true;
+}
+
 export async function allListings():Promise<Listing[]>{
  await ensureCatalogue();
  const {results}=await database().prepare("SELECT details, version FROM opportunities ORDER BY category,id").all<{details:string,version:number}>();
- return results.map(r=>({...JSON.parse(r.details),version:r.version}));
+ const catalogue=results.map(r=>({...JSON.parse(r.details),version:r.version}) as Listing);
+ const snapshots=snapshotListings();
+ if(!snapshots.size)return catalogue;
+ const combined=new Map<string,Listing>(snapshots);
+ for(const row of catalogue){
+   if(row.id.startsWith("himalayas-")&&!snapshots.has(row.id))continue;
+   combined.set(row.id,row);
+ }
+ return [...combined.values()];
 }
 export async function oneListing(id:string):Promise<Listing|null>{
  await ensureCatalogue();const row=await database().prepare("SELECT details,version FROM opportunities WHERE id=?").bind(id).first<{details:string,version:number}>();
- return row?{...JSON.parse(row.details),version:row.version}:null;
+ const snapshots=snapshotListings();
+ if(id.startsWith("himalayas-")&&snapshots.size&&!snapshots.has(id))return null;
+ return row?{...JSON.parse(row.details),version:row.version}:snapshots.get(id)||null;
 }
 export async function session():Promise<Session>{
  const user=await getChatGPTUser();if(!user)return null;
