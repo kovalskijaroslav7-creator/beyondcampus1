@@ -21,6 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # Debug card extraction on official page 1
       - name: Read 12 official European Commission catalogue pages
         run: node scripts/sync-erasmus-mundus.mjs
       - name: Save actual verified programmes
