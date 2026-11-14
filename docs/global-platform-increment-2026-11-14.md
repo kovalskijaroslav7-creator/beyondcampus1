@@ -1,29 +1,57 @@
-# International Student Passport and eligibility — implementation increment (14 November 2026)
+# BeyondCampus international expansion — 14 November 2026
 
-This branch extends the **existing** Sites project `appgprj_6aec57ae70e08191adfccb5d1430967a` and its existing D1 backend. No Supabase switch is made.
+## Exact project preserved
+GitHub: `kovalskijaroslav7-creator/beyondcampus1`, branch `feat/global-passport-eligibility-20261114`.
+Sites project ID: `appgprj_6aec57ae70e08191adfccb5d1430967a`.
+Stack: Vinext/React, Cloudflare Workers, D1. No Supabase switch or new project.
 
-## Implemented in this branch
-- Optional citizenship, current residence, residence status, languages, destination preferences, attendance format and funding preference stored per authenticated user in `student_passports`.
-- D1 migration `0001_student_passports.sql`, preserving the existing `profiles` and `saved` tables.
-- Updated `/api/me` to save and delete the passport in the same D1 batch as the core profile.
-- Optional machine-readable `eligibilityRules` fields on opportunity records. Editors/API can supply these only after consulting official published criteria.
-- Deterministic three-way evaluator: **Eligible**, **Not eligible**, **More information needed**; reasons are displayed on detail pages.
-- Missing source-backed rules remain **unknown**, even if a user manually ticks an unstructured provider requirement. No fabricated acceptance probability.
-- Site header now says Global opportunities rather than Ireland edition.
+## Implemented (code and snapshot)
+- 14 inherited editorial programme records preserved.
+- **1,200 unique actual remote jobs** imported from the official Himalayas public JSON API into `data/himalayas-snapshot.json` on 2026-11-14. These are jobs in a source feed, not 1,200 scholarships or 1,200 personally eligible positions.
+- Daily GitHub Actions snapshot synchronisation, sourced HTTPS links, deduplication, active expiry checks, source credit, current source timestamps and a three-day freshness fail-closed limit. A failed refresh keeps the last good file, but the site hides stale external jobs.
+- Server-side catalogue merges the official-source snapshot with D1 editorial records. Snapshot jobs can be saved in D1 on demand. Source-managed entries do not overwrite original editorial records.
+- Optional expanded Student Passport, account-scoped persistent data, export and erasure.
+- Three-way eligibility checker and explained criteria, with unknown criteria never guessed. Citizenship, residence and work authorisation are separate.
+- Account-scoped application tracker, statuses and notes, preserved even if a remote listing expires.
+- Application preparation workspace with draft based exclusively on user-entered facts, checklist and original application links.
+- Saved-opportunity deadlines and reminders calendar.
+- Discovery filters by source freshness, format, job type, seniority and Passport assessment.
+- Interest, funding, destination and attendance preference matching with reasons, not a fabricated acceptance probability.
+- Basic EN/UK/RU language switch for the global navigation and primary discovery UI; language does not imply citizenship.
+- Light/dark theme toggle, user-controlled and stored locally.
+- Public source-transparency page, original-source attribution and privacy-first API access.
 
-## Operational checks required before production publication
+## Database changes
+- `0001_student_passports.sql` — user-owned passport JSON.
+- `0002_discovery_and_applications.sql` — source sync state, external source item IDs, private application tracker.
+- Existing editor, profile, shortlist, 14 editorial entries, and authentication integrations preserved.
 
-1. Apply D1 migrations to the exact Site's database using the hosting migration workflow. Ensure the `student_passports` table exists **before** deploying code that queries it.
-2. Run `npm run install:ci && npm run db:local && npm run typecheck && npm run build` in a clean checkout.
-3. Test saved profiles including all optional passport fields; refresh, export, delete and compare with a second account.
-4. Test known-eligible, known-ineligible and unknown requirement cases; confirm closed listings never display Eligible.
-5. Confirm the existing 14 records remain intact; source-backed rules must only be added after official confirmation.
-6. Verify real hosted login and D1 bindings; merging GitHub code alone does not automatically publish the Sites project.
+## Validation
+GitHub Actions `.github/workflows/validate.yml`:
+- Clean locked dependency install
+- All D1 migrations locally
+- Verify source snapshot: >=1,000 unique genuine records, HTTPS links, attribution, no expired entries, file fresh
+- TypeScript check
+- Production build
+- HTTP smoke tests: homepage, explore, applications, calendar, sources, profile, saved and unauthenticated API denial
+Do not claim a step succeeded until its workflow result is green.
 
-## Not implemented by this increment
-- Continuous cross-border discovery, verified new opportunity imports, scheduling, alerts and application tracking.
-- Complete UA/RU/EN translations, new categories and a new source registry.
-- Production deployment or live identity tests.
+## Important limitations
+- **Not deployed to the original Sites hosting project yet.** GitHub sync and commits do not imply Sites publication.
+- **Do not merge/publish before applying both new D1 migrations to the actual production database.** Live user, permissions and data persistence need hosted tests.
+- Jobs are a third-party sourced feed and may require work authorisation or specific residence. Provider confirmation is still needed.
+- Not a completed all-category international database: new scholarships, ESC, exchanges, conferences and grants still need their own permitted source integrations and genuine records.
+- Translations are partial: provider-authored content is not machine-translated automatically.
+- No automated email/push notifications or fully AI-generated cover letters; in-app dates and truthful user-driven drafts are available.
+- No automatic application submission; user authorisation remains essential.
+- A public launch still requires deployment, privacy-controller details, accessibility and security review.
 
-## Privacy and matching constraints
-Citizenship and residence are distinct, optional fields; they must not be inferred from a user's interface language. Do not use residence-status text to automatically infer a visa entitlement. A structured rule is not authoritative without the linked provider source. Provider admission decisions are final. 
+## Operational costs and safe operation
+Himalayas public API is free with visible attribution and original `applicationLink` usage. Snapshot job targets 1,200 records at a daily cadence (roughly 60 HTTP pages) and stops on rate limits; no paid APIs are used. GitHub Actions consumption and free allowance must be reviewed periodically. Disable paid overages at the GitHub account/billing level; code alone cannot enforce provider billing settings.
+
+## Next priorities after deployment
+1. Apply production D1 migrations, publish and test live auth and database.
+2. Verify 1,200 snapshot rows actually render and are searchable on the live site.
+3. Integrate more official scholarship, Erasmus+, European Solidarity Corps, youth conference and research sources, each under its published access conditions.
+4. Complete translations, in-app notifications with opt-in, application-document persistence and accessibility QA.
+5. Add source-specific update monitoring, quality assurance and explainable relevance ranking.
