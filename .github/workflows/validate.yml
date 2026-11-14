@@ -1,0 +1,26 @@
+name: BeyondCampus validation
+on:
+  push:
+    branches: [main, feat/global-passport-eligibility-20261114]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm run install:ci
+      - name: Apply all D1 migrations locally
+        run: npm run db:local
+      - name: TypeScript check
+        run: npm run typecheck
+      - name: Production build
+        run: npm run build
