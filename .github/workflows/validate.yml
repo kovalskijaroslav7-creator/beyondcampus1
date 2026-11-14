@@ -39,10 +39,12 @@ jobs:
             sleep 1
           done
           if [ "$READY" != "1" ]; then cat /tmp/beyondcampus-dev.log; exit 1; fi
-          for PATHNAME in explore applications calendar sources profile saved; do
+          for PATHNAME in explore applications calendar notifications sources profile saved; do
             curl --fail --silent --show-error --max-time 30 -o /dev/null "http://127.0.0.1:5173/$PATHNAME"
           done
           curl --fail --silent --show-error --max-time 35 http://127.0.0.1:5173/api/catalogue/stats > /tmp/beyondcampus-catalogue-stats.json
           node -e 'const fs=require("node:fs");const d=JSON.parse(fs.readFileSync("/tmp/beyondcampus-catalogue-stats.json","utf8"));console.log("REAL CATALOGUE:",JSON.stringify(d));if(d.externalSourceRecords<1000 || d.total<1014 || d.editorialRecords<14) process.exit(1);'
+          ALERT_STATUS=$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:5173/api/notifications)
+          test "$ALERT_STATUS" = "401"
           STATUS=$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:5173/api/applications)
           test "$STATUS" = "401"
