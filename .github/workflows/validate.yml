@@ -50,3 +50,15 @@ jobs:
           test "$ALERT_STATUS" = "401"
           STATUS=$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:5173/api/applications)
           test "$STATUS" = "401"
+          # Anonymous users cannot retrieve or modify private data, even with a correct same-origin header.
+          PRIVATE_STATUS=$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:5173/api/me)
+          test "$PRIVATE_STATUS" = "401"
+          PUT_STATUS=$(curl -sS -o /dev/null -w '%{http_code}' -X PUT -H 'Origin: http://127.0.0.1:5173' -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:5173/api/me)
+          test "$PUT_STATUS" = "401"
+          DELETE_STATUS=$(curl -sS -o /dev/null -w '%{http_code}' -X DELETE -H 'Origin: http://127.0.0.1:5173' http://127.0.0.1:5173/api/me)
+          test "$DELETE_STATUS" = "401"
+          EDITOR_STATUS=$(curl -sS -o /dev/null -w '%{http_code}' -X POST -H 'Origin: http://127.0.0.1:5173' -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:5173/api/editor/sync)
+          test "$EDITOR_STATUS" = "401"
+          # Cross-origin changes are rejected before any application data is touched.
+          CROSS_ORIGIN=$(curl -sS -o /dev/null -w '%{http_code}' -X PUT -H 'Origin: https://attacker.example' -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:5173/api/me)
+          test "$CROSS_ORIGIN" = "403"
