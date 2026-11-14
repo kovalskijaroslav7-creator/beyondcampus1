@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-export const categories = ["Scholarships & Grants","Erasmus+ & Student Exchanges","Study Abroad & Summer Schools","Work & Travel","Internships & Graduate Programmes","Volunteering & European Solidarity Corps","Entrepreneurship & Startup Grants","Research & Academic Opportunities","Youth Exchanges & International Projects","Courses, Certifications & Personal Development"];
-export const shortNames = ["Scholarships","Exchanges","Study abroad","Work & travel","Internships","Volunteering","Entrepreneurship","Research","Youth projects","Courses"];
+export const categories = ["Scholarships & Grants","Erasmus+ & Student Exchanges","Study Abroad & Summer Schools","Work & Travel","Jobs, Internships & Graduate Programmes","Volunteering & European Solidarity Corps","Entrepreneurship & Startup Grants","Research & Academic Opportunities","Youth Exchanges & International Projects","Courses, Certifications & Personal Development"];
+export const shortNames = ["Scholarships","Exchanges","Study abroad","Work & travel","Jobs & internships","Volunteering","Entrepreneurship","Research","Youth projects","Courses"];
 export const levels = ["Further education","Short-cycle higher education","Undergraduate","Graduate","Postgraduate","Doctoral"];
 const words = z.string().trim().min(1).max(1500);
 const list = z.array(words).min(1).max(24);
@@ -35,6 +35,10 @@ export const opportunitySchema = z.object({
   deadline:dateOnly.nullable(),deadlineNote:words,status:z.enum(["Open","Upcoming","Closed","Varies","Unverified"]),
   steps:list,sourceUrl:url,applyUrl:url,checked:dateOnly.nullable(),evidenceUrls:z.array(url).max(20).optional(),
   opensAt:z.string().datetime({offset:true}).optional(),closesAt:z.string().datetime({offset:true}).optional(),
+  format:z.enum(["Remote","Hybrid","In person"]).optional(),
+  employmentType:z.string().max(40).optional(),
+  seniority:z.array(z.string().max(40)).max(8).optional(),
+  sourceName:z.string().max(80).optional(),
   // Only populate machine-readable requirements when backed by official source guidance.
   eligibilityRules:z.object({
     citizenships:z.array(z.string().trim().min(1).max(90)).min(1).max(60).optional(),
